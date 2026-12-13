@@ -69,9 +69,9 @@
 
 **🐱 My GitHub Data** 
 
-> 📦 81.0 kB Used in GitHub's Storage 
+> 📦 81.1 kB Used in GitHub's Storage 
  > 
-> 🏆 10,227 Contributions in the Year 2026
+> 🏆 10,269 Contributions in the Year 2026
  > 
 > 🚫 Not Opted to Hire
  > 
@@ -82,21 +82,21 @@
 **I'm an Early 🐤** 
 
 ```text
-🌞 Morning                1970 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   09.34 % 
-🌆 Daytime                14239 commits       █████████████████░░░░░░░░   67.52 % 
-🌃 Evening                3952 commits        █████░░░░░░░░░░░░░░░░░░░░   18.74 % 
-🌙 Night                  928 commits         █░░░░░░░░░░░░░░░░░░░░░░░░   04.40 % 
+🌞 Morning                1990 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   09.21 % 
+🌆 Daytime                14708 commits       █████████████████░░░░░░░░   68.05 % 
+🌃 Evening                3986 commits        █████░░░░░░░░░░░░░░░░░░░░   18.44 % 
+🌙 Night                  930 commits         █░░░░░░░░░░░░░░░░░░░░░░░░   04.30 % 
 ```
 📅 **I'm Most Productive on Thursday** 
 
 ```text
-Monday                   1598 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   07.58 % 
-Tuesday                  1702 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   08.07 % 
-Wednesday                1622 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   07.69 % 
-Thursday                 11854 commits       ██████████████░░░░░░░░░░░   56.21 % 
-Friday                   1192 commits        █░░░░░░░░░░░░░░░░░░░░░░░░   05.65 % 
-Saturday                 1344 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   06.37 % 
-Sunday                   1777 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   08.43 % 
+Monday                   1600 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   07.40 % 
+Tuesday                  1789 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   08.28 % 
+Wednesday                1620 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   07.50 % 
+Thursday                 12270 commits       ██████████████░░░░░░░░░░░   56.77 % 
+Friday                   1192 commits        █░░░░░░░░░░░░░░░░░░░░░░░░   05.51 % 
+Saturday                 1364 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   06.31 % 
+Sunday                   1779 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   08.23 % 
 ```
 
 
@@ -104,20 +104,44 @@ Sunday                   1777 commits        ██░░░░░░░░░�
 
 ```text
 💬 Programming Languages: 
-Other                    27 hrs 13 mins      ██████████████░░░░░░░░░░░   56.95 % 
-Markdown                 20 hrs 34 mins      ███████████░░░░░░░░░░░░░░   43.05 % 
+Other                    29 hrs 31 mins      █████████░░░░░░░░░░░░░░░░   34.98 % 
+Markdown                 25 hrs              ███████░░░░░░░░░░░░░░░░░░   29.62 % 
+Kotlin                   8 hrs 42 mins       ███░░░░░░░░░░░░░░░░░░░░░░   10.31 % 
+Go                       5 hrs 43 mins       ██░░░░░░░░░░░░░░░░░░░░░░░   06.79 % 
+Nix                      3 hrs 59 mins       █░░░░░░░░░░░░░░░░░░░░░░░░   04.74 % 
 
 🔥 Editors: 
-Firefox                  47 hrs 48 mins      █████████████████████████   100.00 % 
+Claude Code              39 hrs 19 mins      ████████████░░░░░░░░░░░░░   46.59 % 
+Firefox                  35 hrs 33 mins      ███████████░░░░░░░░░░░░░░   42.14 % 
+VS Code                  9 hrs 30 mins       ███░░░░░░░░░░░░░░░░░░░░░░   11.26 % 
 
 💻 Operating System: 
-Mac                      47 hrs 48 mins      █████████████████████████   100.00 % 
+Mac                      84 hrs 23 mins      █████████████████████████   100.00 % 
 ```
 
 🤖 **AI Coding This Week** 
 
 ```text
-No AI Coding Activity Tracked This Week
+⏱ AI Coding Time: 48 hrs 35 mins (57.58%)
+
+✍️ 36,315 lines written by AI, 24 lines written by hand (99.93% AI-written)
+
+🔤 38,195,077 Input Tokens, 10,369,227 Output Tokens
+
+💵 $5978.24 Estimated AI Cost This Week
+
+🧠 159 AI Sessions, 637 AI Prompts
+
+DeepSeek                 34,889 lines        ███████████████████████░░   93.53 % 
+GLM                      2,041 lines         █░░░░░░░░░░░░░░░░░░░░░░░░   05.47 % 
+Grok                     372 lines           ░░░░░░░░░░░░░░░░░░░░░░░░░   01.00 % 
+Gemini                   0 lines             ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
+
+🔎 AI Coding Insights:
+🤖 AI-Driven — 99.93% of written lines came from AI
+📄 Detailed Prompter — average 1,446 characters per prompt
+🔁 Iterative Prompter — average 4 prompts per session
+🚀 High AI Trust — 0.17% of changed lines were hand-edited
 ```
 
 
