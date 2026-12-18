@@ -53,7 +53,7 @@ def build_coding_badge(total_time: str) -> str:
         f"https://img.shields.io/badge/"
         f"{encoded_label}-{encoded_time}-{BADGE_COLOR}?style=flat"
     )
-    return f'<img align="right" alt="{BADGE_LABEL}" src="{url}" />'
+    return f'<img alt="{BADGE_LABEL}" src="{url}" />'
 
 
 def replace_badge(readme: str, badge: str) -> str:
