@@ -1,4 +1,4 @@
-### <img width="180" height="25" src="https://glitch-art.vercel.app/api/simple?word=Hi%20I'm%20Aaron&font=Doto" /> 👋 <!-- waka-coding-start --><img align="right" alt="Coding" src="https://img.shields.io/badge/Coding-2%2C332%20hrs-97ca00?style=flat" /><!-- waka-coding-end --><img align="right" hspace="4" alt="ViewCount" src="https://views.whatilearened.today/views/github/27Aaron/27Aaron.svg" />
+### <img width="180" height="25" src="https://glitch-art.vercel.app/api/simple?word=Hi%20I'm%20Aaron&font=Doto" /> 👋 <img align="right" alt="ViewCount" src="https://views.whatilearened.today/views/github/27Aaron/27Aaron.svg" /><!-- waka-coding-start --><img align="right" alt="coding" src="https://img.shields.io/badge/coding-2%2C332%20hrs-97ca00?style=flat" /><!-- waka-coding-end -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=232136&text_color=E0DEF4&title_color=EA9A97&icon_color=F6C177&ring_color=EA9A97" />

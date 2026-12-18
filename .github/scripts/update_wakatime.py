@@ -13,7 +13,7 @@ import urllib.request
 START_MARKER = "<!-- waka-coding-start -->"
 END_MARKER = "<!-- waka-coding-end -->"
 WAKATIME_ALL_TIME_URL = "https://wakatime.com/api/v1/users/current/stats/all_time"
-BADGE_LABEL = "Coding"
+BADGE_LABEL = "coding"
 BADGE_COLOR = "97ca00"
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
