@@ -48,21 +48,21 @@ class UpdateWakaTimeTests(unittest.TestCase):
         badge = build_coding_badge("1,234 hrs")
         self.assertEqual(
             badge,
-            '<img align="right" alt="Coding" '
-            'src="https://img.shields.io/badge/Coding-1%2C234%20hrs-97ca00?style=flat" />',
+            '<img align="right" alt="coding" '
+            'src="https://img.shields.io/badge/coding-1%2C234%20hrs-97ca00?style=flat" />',
         )
 
     def test_replace_badge_inline_preserves_heading(self):
         readme = (
-            f"### Hi 👋 {START_MARKER}old{END_MARKER}"
-            f'<img align="right" hspace="4" alt="ViewCount" src="v.svg" />\n\nNext line\n'
+            '### Hi 👋 <img align="right" alt="ViewCount" src="v.svg" />'
+            f"{START_MARKER}old{END_MARKER}\n\nNext line\n"
         )
         badge = build_coding_badge("1,234 hrs")
         updated = replace_badge(readme, badge)
         self.assertEqual(
             updated,
-            f"### Hi 👋 {START_MARKER}{badge}{END_MARKER}"
-            f'<img align="right" hspace="4" alt="ViewCount" src="v.svg" />\n\nNext line\n',
+            '### Hi 👋 <img align="right" alt="ViewCount" src="v.svg" />'
+            f"{START_MARKER}{badge}{END_MARKER}\n\nNext line\n",
         )
 
     def test_replace_badge_missing_markers_raises(self):
