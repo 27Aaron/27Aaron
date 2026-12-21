@@ -16,6 +16,11 @@
   </picture>
 </p>
 
+Building **AI agent harnesses and terminal-first developer tools**, bridging systems engineering with LLMs.
+
+- **AI & Tooling:** [**Oops**](https://github.com/27Aaron/Oops) (Rust terminal coding agent) · [**Skills**](https://github.com/27Aaron/Skills) (reusable agent workflows)
+- **Apps & Self-Hosted:** [**ZenTV**](https://github.com/27Aaron/ZenTV) · [**PeraPera**](https://github.com/27Aaron/PeraPera) · [**Mimotion**](https://github.com/27Aaron/Mimotion)
+
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/overview-dark.svg" />
