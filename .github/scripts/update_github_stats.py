@@ -346,8 +346,8 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
         raise ValueError(f"Unsupported theme: {theme}")
 
     c = CARD_THEMES[theme]
-    w, h = 520, 148
-    divider_x = 248
+    w, h = 510, 148
+    divider_x = 238
 
     # Left panel: GitHub Stats + compact rank ring
     level, percentile = calculate_rank(
@@ -357,7 +357,7 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
         stars=stats.stars,
         contributed_to=stats.contributed_to,
     )
-    ring_r = 22.0
+    ring_r = 21.5
     circumference = 2.0 * math.pi * ring_r
     progress = max(0.12, min(0.96, (100.0 - percentile) / 100.0))
     dash_offset = circumference * (1.0 - progress)
@@ -396,20 +396,20 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     for idx, (label, value, icon_svg) in enumerate(rows):
         y = start_y + idx * row_gap
         row_parts.append(
-            f'  <g transform="translate(18, {y - 8.7:.1f})" fill="none" stroke="{c["icon"]}" '
+            f'  <g transform="translate(16, {y - 8.7:.1f})" fill="none" stroke="{c["icon"]}" '
             f'color="{c["icon"]}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">\n'
             f"    {icon_svg}\n"
             f"  </g>\n"
-            f'  <text x="35" y="{y}" fill="{c["label"]}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+            f'  <text x="33" y="{y}" fill="{c["label"]}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
             f'font-size="11" font-weight="500">{html.escape(label)}</text>\n'
-            f'  <text x="166" y="{y}" fill="{c["value"]}" text-anchor="end" '
+            f'  <text x="160" y="{y}" fill="{c["value"]}" text-anchor="end" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \'Liberation Mono\', monospace" '
             f'font-size="11" font-weight="600">{html.escape(value)}</text>'
         )
 
     # Right panel: Top Languages (clean clipped capsule bar + crisp 2x4 legend)
-    right_x = 266
-    right_end = w - 18
+    right_x = 254
+    right_end = w - 16
     bar_w = right_end - right_x
     bar_y = 43
     bar_h = 7
@@ -443,8 +443,8 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     legend_parts: list[str] = []
     cols = 2
     rows_per_col = 4
-    col_gutter = 14.0
-    col_widths = (120.0, bar_w - 120.0 - col_gutter)
+    col_gutter = 18.0
+    col_widths = (118.0, bar_w - 118.0 - col_gutter)
     legend_start_y = 71
     for idx, item in enumerate(langs[: cols * rows_per_col]):
         col = idx // rows_per_col
@@ -467,7 +467,7 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     rows_block = "\n".join(row_parts)
     bars_block = "\n".join(bar_segments)
     legend_block = "\n".join(legend_parts)
-    ring_cx, ring_cy = 208, 88
+    ring_cx, ring_cy = 200, 88
     meta_text = f"{stats.public_repos} REPOS"
     top_hilite_op = "0.05" if theme == "dark" else "0.65"
     ring_glow_op = "0.11" if theme == "dark" else "0.12"
@@ -483,7 +483,7 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
         f'      <stop offset="82%" stop-color="{c["divider"]}" stop-opacity="1" />\n'
         f'      <stop offset="100%" stop-color="{c["divider"]}" stop-opacity="0" />\n'
         f"    </linearGradient>\n"
-        f'    <radialGradient id="ring-glow" cx="0" cy="0" r="28" gradientUnits="userSpaceOnUse">\n'
+        f'    <radialGradient id="ring-glow" cx="0" cy="0" r="27" gradientUnits="userSpaceOnUse">\n'
         f'      <stop offset="0%" stop-color="{c["ring"]}" stop-opacity="{ring_glow_op}" />\n'
         f'      <stop offset="100%" stop-color="{c["ring"]}" stop-opacity="0" />\n'
         f"    </radialGradient>\n"
@@ -495,16 +495,16 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
         f'fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1" />\n'
         f'  <line x1="14" y1="1.25" x2="{w - 14}" y2="1.25" stroke="#FFFFFF" stroke-opacity="{top_hilite_op}" stroke-width="0.75" />\n'
         f'  <line x1="{divider_x}" y1="16" x2="{divider_x}" y2="{h - 16}" stroke="url(#v-div)" stroke-width="1" />\n'
-        f'  <g transform="translate(18, 16.5)" fill="none" stroke="{c["title"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">\n'
+        f'  <g transform="translate(16, 16.5)" fill="none" stroke="{c["title"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">\n'
         f'    <path d="M1.5 9L4.2 6.2L6.6 8L10 3.2" />\n'
         f'    <path d="M7.6 3.2H10V5.6" />\n'
         f"  </g>\n"
-        f'  <text x="35" y="26" fill="{c["title"]}" '
+        f'  <text x="33" y="26" fill="{c["title"]}" '
         f'font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \'Liberation Mono\', monospace" '
         f'font-size="10.5" font-weight="600" letter-spacing="1.1">GITHUB STATS</text>\n'
         f"{rows_block}\n"
         f'  <g transform="translate({ring_cx}, {ring_cy})">\n'
-        f'    <circle cx="0" cy="0" r="28" fill="url(#ring-glow)" />\n'
+        f'    <circle cx="0" cy="0" r="27" fill="url(#ring-glow)" />\n'
         f'    <circle cx="0" cy="0" r="{ring_r:g}" stroke="{c["ring_track"]}" stroke-width="3.75" />\n'
         f'    <circle cx="0" cy="0" r="{ring_r:g}" stroke="{c["ring"]}" stroke-width="3.75" '
         f'stroke-linecap="round" stroke-dasharray="{circumference:.2f}" '
