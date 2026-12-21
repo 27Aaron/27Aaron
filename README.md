@@ -23,8 +23,8 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/headers/os-light.svg" />
     <img alt="Operating Systems" src="./assets/headers/os-dark.svg" />
   </picture><br />
-  <a href="https://github.com/NixOS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NixOS-262626?style=flat&logo=nixos&logoColor=C2A2E8" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/NixOS-F2EBE5?style=flat&logo=nixos&logoColor=7D5EA0" /><img alt="NixOS" src="https://img.shields.io/badge/NixOS-262626?style=flat&logo=nixos&logoColor=C2A2E8" /></picture></a>
-  <a href="https://www.apple.com/macos/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/macOS-262626?style=flat&logo=apple&logoColor=EE827C" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/macOS-F2EBE5?style=flat&logo=apple&logoColor=CE514F" /><img alt="macOS" src="https://img.shields.io/badge/macOS-262626?style=flat&logo=apple&logoColor=EE827C" /></picture></a>
+  <a href="https://github.com/NixOS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/nixos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/nixos-light.svg" /><img alt="NixOS" src="./assets/badges/nixos-dark.svg" /></picture></a>
+  <a href="https://www.apple.com/macos/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/macos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/macos-light.svg" /><img alt="macOS" src="./assets/badges/macos-dark.svg" /></picture></a>
 </p>
 
 <p>
@@ -33,9 +33,9 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/headers/lang-light.svg" />
     <img alt="Programming Languages" src="./assets/headers/lang-dark.svg" />
   </picture><br />
-  <a href="https://www.rust-lang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Rust-262626?style=flat&logo=rust&logoColor=EE9A74" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Rust-F2EBE5?style=flat&logo=rust&logoColor=BF5E3E" /><img alt="Rust" src="https://img.shields.io/badge/Rust-262626?style=flat&logo=rust&logoColor=EE9A74" /></picture></a>
-  <a href="https://www.python.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Python-262626?style=flat&logo=python&logoColor=F2C478" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Python-F2EBE5?style=flat&logo=python&logoColor=B8781C" /><img alt="Python" src="https://img.shields.io/badge/Python-262626?style=flat&logo=python&logoColor=F2C478" /></picture></a>
-  <a href="https://www.typescriptlang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/TypeScript-262626?style=flat&logo=typescript&logoColor=7FB8DF" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/TypeScript-F2EBE5?style=flat&logo=typescript&logoColor=3D7AA3" /><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-262626?style=flat&logo=typescript&logoColor=7FB8DF" /></picture></a>
-  <a href="https://go.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Go-262626?style=flat&logo=go&logoColor=84CCCA" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Go-F2EBE5?style=flat&logo=go&logoColor=2E8088" /><img alt="Go" src="https://img.shields.io/badge/Go-262626?style=flat&logo=go&logoColor=84CCCA" /></picture></a>
+  <a href="https://www.rust-lang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/rust-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/rust-light.svg" /><img alt="Rust" src="./assets/badges/rust-dark.svg" /></picture></a>
+  <a href="https://www.python.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/python-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/python-light.svg" /><img alt="Python" src="./assets/badges/python-dark.svg" /></picture></a>
+  <a href="https://www.typescriptlang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/typescript-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/typescript-light.svg" /><img alt="TypeScript" src="./assets/badges/typescript-dark.svg" /></picture></a>
+  <a href="https://go.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/go-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/go-light.svg" /><img alt="Go" src="./assets/badges/go-dark.svg" /></picture></a>
 </p>
 <br clear="right" />
