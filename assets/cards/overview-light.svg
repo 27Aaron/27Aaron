@@ -1,99 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="148" viewBox="0 0 510 148" fill="none" role="img" aria-label="GitHub Stats and Top Languages">
   <title>GitHub Stats and Top Languages</title>
   <defs>
-    <linearGradient id="v-div" x1="238" y1="16" x2="238" y2="132" gradientUnits="userSpaceOnUse">
+    <linearGradient id="v-div" x1="216" y1="16" x2="216" y2="132" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#E8E0D8" stop-opacity="0" />
       <stop offset="18%" stop-color="#E8E0D8" stop-opacity="1" />
       <stop offset="82%" stop-color="#E8E0D8" stop-opacity="1" />
       <stop offset="100%" stop-color="#E8E0D8" stop-opacity="0" />
     </linearGradient>
-    <radialGradient id="ring-glow" cx="0" cy="0" r="27" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#EE827C" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#EE827C" stop-opacity="0" />
+    <radialGradient id="ring-glow" cx="0" cy="0" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CE514F" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#CE514F" stop-opacity="0" />
     </radialGradient>
     <clipPath id="bar-clip">
-      <rect x="254" y="43" width="240" height="7" rx="3.5" />
+      <rect x="234" y="43" width="260" height="7" rx="3.5" />
     </clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="509" height="147" rx="12" fill="#F7F2EE" stroke="#E4DCD4" stroke-width="1" />
   <line x1="14" y1="1.25" x2="496" y2="1.25" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.75" />
-  <line x1="238" y1="16" x2="238" y2="132" stroke="url(#v-div)" stroke-width="1" />
+  <line x1="216" y1="16" x2="216" y2="132" stroke="url(#v-div)" stroke-width="1" />
   <g transform="translate(16, 16.5)" fill="none" stroke="#CE514F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M1.5 9L4.2 6.2L6.6 8L10 3.2" />
     <path d="M7.6 3.2H10V5.6" />
   </g>
   <text x="33" y="26" fill="#CE514F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">GITHUB STATS</text>
+  <g transform="translate(189.5, 22.5)">
+    <circle cx="0" cy="0" r="14" fill="url(#ring-glow)" />
+    <circle cx="0" cy="0" r="9.5" stroke="#E6DDD5" stroke-width="2.2" />
+    <circle cx="0" cy="0" r="9.5" stroke="#CE514F" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="9.19" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" from="59.69" to="9.19" dur="0.85s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </circle>
+    <text x="0" y="3.3" fill="#222022" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700">A</text>
+  </g>
   <g transform="translate(16, 42.3)" fill="none" stroke="#D9625D" color="#D9625D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M5.5 1.3l1.3 2.64 2.91.42-2.1 2.05.5 2.9L5.5 7.93 2.89 9.31l.5-2.9-2.1-2.05 2.91-.42z" />
   </g>
   <text x="33" y="51" fill="#6E686A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Total Stars</text>
-  <text x="160" y="51" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">100</text>
+  <text x="200" y="51" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">101</text>
   <g transform="translate(16, 62.3)" fill="none" stroke="#D9625D" color="#D9625D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="5.5" cy="5.5" r="1.9" /><path d="M1 5.5h2.6M7.4 5.5H10" />
   </g>
   <text x="33" y="71" fill="#6E686A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Total Commits</text>
-  <text x="160" y="71" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">14.1k</text>
+  <text x="200" y="71" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">14.1k</text>
   <g transform="translate(16, 82.3)" fill="none" stroke="#D9625D" color="#D9625D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="2.8" cy="2.4" r="1.3" /><circle cx="2.8" cy="8.6" r="1.3" /><circle cx="8.2" cy="8.6" r="1.3" /><path d="M2.8 3.7v3.6M8.2 7.3V4.4A1.8 1.8 0 0 0 6.4 2.6H5.1" />
   </g>
   <text x="33" y="91" fill="#6E686A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Total PRs</text>
-  <text x="160" y="91" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">1.6k</text>
+  <text x="200" y="91" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">1.6k</text>
   <g transform="translate(16, 102.3)" fill="none" stroke="#D9625D" color="#D9625D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="5.5" cy="5.5" r="4.2" /><path d="M5.5 3.4v2.4" /><circle cx="5.5" cy="7.7" r="0.45" fill="currentColor" stroke="none" />
   </g>
   <text x="33" y="111" fill="#6E686A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Total Issues</text>
-  <text x="160" y="111" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">101</text>
+  <text x="200" y="111" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">101</text>
   <g transform="translate(16, 122.3)" fill="none" stroke="#D9625D" color="#D9625D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
     <rect x="1.8" y="1.5" width="7.4" height="8" rx="1.3" /><path d="M4.1 1.5v8M6.4 4h1.3" />
   </g>
   <text x="33" y="131" fill="#6E686A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Contributed to</text>
-  <text x="160" y="131" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">29</text>
-  <g transform="translate(200, 88)">
-    <circle cx="0" cy="0" r="27" fill="url(#ring-glow)" />
-    <circle cx="0" cy="0" r="21.5" stroke="#E6DDD5" stroke-width="3.75" />
-    <circle cx="0" cy="0" r="21.5" stroke="#EE827C" stroke-width="3.75" stroke-linecap="round" stroke-dasharray="135.09" stroke-dashoffset="20.90" transform="rotate(-90)">
-      <animate attributeName="stroke-dashoffset" from="135.09" to="20.90" dur="0.9s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-    </circle>
-    <text x="0" y="5.5" fill="#222022" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700">A</text>
-  </g>
-  <g transform="translate(254, 16.5)" fill="none" stroke="#CE514F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <text x="200" y="131" fill="#222022" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">29</text>
+  <g transform="translate(234, 16.5)" fill="none" stroke="#CE514F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3.8 3L1.1 5.8L3.8 8.6M7.8 3L10.5 5.8L7.8 8.6" />
     <path d="M6.5 2.1L5.1 9.5" stroke-opacity="0.7" />
   </g>
-  <text x="271" y="26" fill="#CE514F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">TOP LANGUAGES</text>
+  <text x="251" y="26" fill="#CE514F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">TOP LANGUAGES</text>
   <text x="494" y="25.5" fill="#8C837C" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="500" letter-spacing="0.6">29 REPOS</text>
   <g clip-path="url(#bar-clip)">
-    <rect x="254.00" y="43" width="65.31" height="7" rx="1.2" fill="#BF5E3E" />
-    <rect x="321.11" y="43" width="48.26" height="7" rx="1.2" fill="#3D7AA3" />
-    <rect x="371.17" y="43" width="32.20" height="7" rx="1.2" fill="#B8781C" />
-    <rect x="405.17" y="43" width="25.05" height="7" rx="1.2" fill="#7D5EA0" />
-    <rect x="432.01" y="43" width="18.60" height="7" rx="1.2" fill="#CE514F" />
-    <rect x="452.42" y="43" width="8.64" height="7" rx="1.2" fill="#2E8088" />
-    <rect x="462.86" y="43" width="7.93" height="7" rx="1.2" fill="#765A9E" />
-    <rect x="472.59" y="43" width="21.41" height="7" rx="1.2" fill="#A8A098" />
+    <rect x="234.00" y="43" width="71.05" height="7" rx="1.2" fill="#BF5E3E" />
+    <rect x="306.85" y="43" width="52.51" height="7" rx="1.2" fill="#3D7AA3" />
+    <rect x="361.16" y="43" width="35.03" height="7" rx="1.2" fill="#B8781C" />
+    <rect x="397.99" y="43" width="27.25" height="7" rx="1.2" fill="#7D5EA0" />
+    <rect x="427.04" y="43" width="20.24" height="7" rx="1.2" fill="#CE514F" />
+    <rect x="449.08" y="43" width="9.40" height="7" rx="1.2" fill="#2E8088" />
+    <rect x="460.28" y="43" width="8.63" height="7" rx="1.2" fill="#765A9E" />
+    <rect x="470.71" y="43" width="23.29" height="7" rx="1.2" fill="#A8A098" />
   </g>
-  <circle cx="257.0" cy="67.4" r="3" fill="#BF5E3E" />
-  <text x="265.0" y="71" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Rust</text>
-  <text x="372.0" y="71" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">28.7%</text>
-  <circle cx="257.0" cy="87.4" r="3" fill="#3D7AA3" />
-  <text x="265.0" y="91" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">TypeScript</text>
-  <text x="372.0" y="91" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">21.2%</text>
-  <circle cx="257.0" cy="107.4" r="3" fill="#B8781C" />
-  <text x="265.0" y="111" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">JavaScript</text>
-  <text x="372.0" y="111" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">14.2%</text>
-  <circle cx="257.0" cy="127.4" r="3" fill="#7D5EA0" />
-  <text x="265.0" y="131" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Kotlin</text>
-  <text x="372.0" y="131" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">11.0%</text>
-  <circle cx="393.0" cy="67.4" r="3" fill="#CE514F" />
-  <text x="401.0" y="71" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">HTML</text>
+  <circle cx="237.0" cy="67.4" r="3" fill="#BF5E3E" />
+  <text x="245.0" y="71" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Rust</text>
+  <text x="358.0" y="71" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">28.7%</text>
+  <circle cx="237.0" cy="87.4" r="3" fill="#3D7AA3" />
+  <text x="245.0" y="91" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">TypeScript</text>
+  <text x="358.0" y="91" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">21.2%</text>
+  <circle cx="237.0" cy="107.4" r="3" fill="#B8781C" />
+  <text x="245.0" y="111" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">JavaScript</text>
+  <text x="358.0" y="111" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">14.2%</text>
+  <circle cx="237.0" cy="127.4" r="3" fill="#7D5EA0" />
+  <text x="245.0" y="131" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Kotlin</text>
+  <text x="358.0" y="131" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">11.0%</text>
+  <circle cx="385.0" cy="67.4" r="3" fill="#CE514F" />
+  <text x="393.0" y="71" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">HTML</text>
   <text x="494.0" y="71" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">8.2%</text>
-  <circle cx="393.0" cy="87.4" r="3" fill="#2E8088" />
-  <text x="401.0" y="91" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Go</text>
+  <circle cx="385.0" cy="87.4" r="3" fill="#2E8088" />
+  <text x="393.0" y="91" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Go</text>
   <text x="494.0" y="91" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">3.8%</text>
-  <circle cx="393.0" cy="107.4" r="3" fill="#765A9E" />
-  <text x="401.0" y="111" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">CSS</text>
+  <circle cx="385.0" cy="107.4" r="3" fill="#765A9E" />
+  <text x="393.0" y="111" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">CSS</text>
   <text x="494.0" y="111" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">3.5%</text>
-  <circle cx="393.0" cy="127.4" r="3" fill="#A8A098" />
-  <text x="401.0" y="131" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Other</text>
+  <circle cx="385.0" cy="127.4" r="3" fill="#A8A098" />
+  <text x="393.0" y="131" fill="#222022" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Other</text>
   <text x="494.0" y="131" fill="#7C746E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500">9.4%</text>
 </svg>
