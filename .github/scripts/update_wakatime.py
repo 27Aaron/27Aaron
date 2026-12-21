@@ -65,11 +65,32 @@ def replace_badge(readme: str, badge: str) -> str:
     return f"{readme[: start + len(START_MARKER)]}{badge}{readme[end:]}"
 
 
+def _has_total(payload: dict) -> bool:
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return False
+    total = data.get("human_readable_total_including_other_language")
+    return isinstance(total, str) and bool(total.strip())
+
+
+def is_stale_stats(status_code: int, payload: dict) -> bool:
+    if status_code == 202 or not _has_total(payload):
+        return True
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return True
+    if data.get("is_up_to_date") is False:
+        return True
+    if data.get("status") == "pending_update":
+        return True
+    return False
+
+
 def fetch_wakatime_all_time(
     api_key: str | None,
     *,
-    retries: int = 3,
-    retry_delay: float = 5.0,
+    retries: int = 12,
+    retry_delay: float = 10.0,
 ) -> dict:
     if not api_key or not api_key.strip():
         raise ValueError("WAKATIME_API_KEY is required")
@@ -92,19 +113,35 @@ def fetch_wakatime_all_time(
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
                     payload = json.loads(response.read().decode())
-                    if (
-                        response.status == 202
-                        and attempt + 1 < retries
-                        and not (
-                            isinstance(payload.get("data"), dict)
-                            and payload["data"].get(
-                                "human_readable_total_including_other_language"
-                            )
-                        )
-                    ):
+                    data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
+                    cached_at = payload.get("cached_at") or data.get("modified_at")
+                    print(
+                        f"[wakatime] attempt {attempt + 1}/{retries}: "
+                        f"http={response.status} "
+                        f"status={data.get('status')!r} "
+                        f"is_up_to_date={data.get('is_up_to_date')!r} "
+                        f"percent_calculated={data.get('percent_calculated')!r} "
+                        f"cached_at={cached_at!r} "
+                        f"total={data.get('human_readable_total_including_other_language')!r}",
+                        flush=True,
+                    )
+
+                    if not is_stale_stats(response.status, payload):
+                        return payload
+
+                    if attempt + 1 < retries:
                         time.sleep(retry_delay)
                         break
-                    return payload
+
+                    if _has_total(payload):
+                        print(
+                            f"[wakatime] warning: stats still stale after {retries} "
+                            "attempts; using latest returned value",
+                            flush=True,
+                        )
+                        return payload
+
+                    raise RuntimeError("WakaTime stats remained pending after retries")
             except urllib.error.HTTPError as error:
                 if error.code != 401:
                     raise
@@ -129,6 +166,9 @@ def main() -> None:
     if updated != readme:
         with open(readme_path, "w", encoding="utf-8") as f:
             f.write(updated)
+        print(f"[wakatime] updated {readme_path} -> {total_time}", flush=True)
+    else:
+        print(f"[wakatime] {readme_path} unchanged ({total_time})", flush=True)
 
 
 if __name__ == "__main__":

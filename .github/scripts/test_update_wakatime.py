@@ -14,6 +14,21 @@ from update_wakatime import (
 )
 
 
+class FakeResponse:
+    def __init__(self, status: int, payload: dict):
+        self.status = status
+        self._body = json.dumps(payload).encode()
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+
 class UpdateWakaTimeTests(unittest.TestCase):
     def test_encode_shields_segment(self):
         self.assertEqual(
@@ -76,20 +91,6 @@ class UpdateWakaTimeTests(unittest.TestCase):
             replace_badge("### Hi", "badge")
 
     def test_fetch_retries_on_pending_202(self):
-        class FakeResponse:
-            def __init__(self, status: int, payload: dict):
-                self.status = status
-                self._body = json.dumps(payload).encode()
-
-            def read(self) -> bytes:
-                return self._body
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *_):
-                return False
-
         responses = iter(
             [
                 FakeResponse(202, {"data": {"status": "pending_update"}}),
@@ -108,6 +109,88 @@ class UpdateWakaTimeTests(unittest.TestCase):
             payload = fetch_wakatime_all_time("test-key", retries=2, retry_delay=0)
 
         self.assertEqual(extract_total_time(payload), "1,234 hrs")
+
+    def test_fetch_retries_when_stale_even_with_cached_total(self):
+        responses = iter(
+            [
+                FakeResponse(
+                    202,
+                    {
+                        "data": {
+                            "is_up_to_date": False,
+                            "percent_calculated": 40,
+                            "human_readable_total_including_other_language": "2,332 hrs 10 mins",
+                        }
+                    },
+                ),
+                FakeResponse(
+                    200,
+                    {
+                        "data": {
+                            "is_up_to_date": False,
+                            "percent_calculated": 80,
+                            "human_readable_total_including_other_language": "2,332 hrs 10 mins",
+                        }
+                    },
+                ),
+                FakeResponse(
+                    200,
+                    {
+                        "data": {
+                            "is_up_to_date": True,
+                            "percent_calculated": 100,
+                            "human_readable_total_including_other_language": "2,347 hrs 5 mins",
+                        }
+                    },
+                ),
+            ]
+        )
+
+        with patch("urllib.request.urlopen", side_effect=lambda *_, **__: next(responses)):
+            payload = fetch_wakatime_all_time("test-key", retries=3, retry_delay=0)
+
+        self.assertEqual(extract_total_time(payload), "2,347 hrs")
+
+    def test_fetch_falls_back_to_cached_total_after_max_retries(self):
+        responses = iter(
+            [
+                FakeResponse(
+                    202,
+                    {
+                        "data": {
+                            "is_up_to_date": False,
+                            "human_readable_total_including_other_language": "2,347 hrs 5 mins",
+                        }
+                    },
+                ),
+                FakeResponse(
+                    202,
+                    {
+                        "data": {
+                            "is_up_to_date": False,
+                            "human_readable_total_including_other_language": "2,347 hrs 5 mins",
+                        }
+                    },
+                ),
+            ]
+        )
+
+        with patch("urllib.request.urlopen", side_effect=lambda *_, **__: next(responses)):
+            payload = fetch_wakatime_all_time("test-key", retries=2, retry_delay=0)
+
+        self.assertEqual(extract_total_time(payload), "2,347 hrs")
+
+    def test_fetch_raises_when_pending_without_total_after_max_retries(self):
+        responses = iter(
+            [
+                FakeResponse(202, {"data": {"status": "pending_update"}}),
+                FakeResponse(202, {"data": {"status": "pending_update"}}),
+            ]
+        )
+
+        with patch("urllib.request.urlopen", side_effect=lambda *_, **__: next(responses)):
+            with self.assertRaises(RuntimeError):
+                fetch_wakatime_all_time("test-key", retries=2, retry_delay=0)
 
 
 if __name__ == "__main__":
