@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="24" viewBox="0 0 132 24" fill="none" role="img" aria-label="Hi I'm Aaron">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .fx-cursor { opacity: 1 !important; }
+    }
+  </style>
+
+  <path d="M5 8L9.25 12L5 16" stroke="#EE827C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="22" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="0.4">
+    <tspan fill="#9A9AA0" font-weight="500">Hi I'm </tspan><tspan fill="#F2F2F4" font-weight="700">Aaron</tspan>
+  </text>
+
+  <rect class="fx-cursor" x="117.5" y="6.25" width="1.75" height="11.5" rx="0.875" fill="#EE827C">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.55;0.92;1" dur="1.15s" repeatCount="indefinite" />
+  </rect>
+</svg>

@@ -1,8 +1,8 @@
 <p align="right">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%238CC5D6" />
-    <source media="(prefers-color-scheme: light)" srcset="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%235C7F8F" />
-    <img align="left" width="188" height="25" alt="Hi I'm Aaron" src="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%238CC5D6" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/headers/greeting-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/headers/greeting-light.svg" />
+    <img align="left" width="132" height="24" alt="Hi I'm Aaron" src="./assets/headers/greeting-dark.svg" />
   </picture>
   <img alt="views" src="https://komarev.com/ghpvc/?username=27Aaron&label=views&color=ee827c&style=flat&base=234" />
   <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C358%20hrs-ee827c?style=flat" /><!-- waka-coding-end -->
