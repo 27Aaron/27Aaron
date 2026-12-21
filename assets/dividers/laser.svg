@@ -1,0 +1,185 @@
+<!--
+  Photonic Laser Divider
+  Author: Aaron (27Aaron)
+  GitHub: https://github.com/27Aaron/
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="32" viewBox="0 0 520 32" fill="none" role="img" aria-label="Photonic Laser Divider">
+  <title>Photonic Laser Divider</title>
+  <defs>
+    <filter id="plasma-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="32">
+      <feGaussianBlur stdDeviation="3.4" />
+    </filter>
+    <filter id="beam-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="32">
+      <feGaussianBlur stdDeviation="1.15" />
+    </filter>
+    <filter id="spark-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="32">
+      <feGaussianBlur stdDeviation="1.35" />
+    </filter>
+
+    <!-- Soft fade at both ends of the horizon -->
+    <linearGradient id="edge-fade" x1="16" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="10%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="90%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <mask id="horizon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="32">
+      <rect x="0" y="0" width="520" height="32" fill="url(#edge-fade)" />
+    </mask>
+
+    <!-- Uniform, balanced neutral hairline (adapts cleanly to dark & light) -->
+    <linearGradient id="base-line" x1="16" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B8B94" stop-opacity="0" />
+      <stop offset="10%" stop-color="#8B8B94" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#8B8B94" stop-opacity="0.38" />
+      <stop offset="90%" stop-color="#8B8B94" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#8B8B94" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Moving mask window for the twin photonic helix waves -->
+    <linearGradient id="helix-mask-grad" x1="-196" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.35" />
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="84%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="92%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      <animate attributeName="x1" values="-196;-196;520;520" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0;0;716;716" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+    </linearGradient>
+    <mask id="helix-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="32">
+      <rect x="0" y="0" width="520" height="32" fill="url(#helix-mask-grad)" />
+    </mask>
+
+    <!-- Twin helix wave gradients (coral-amber + lilac-cyan dispersion) -->
+    <linearGradient id="wave-warm" x1="16" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8635E" />
+      <stop offset="50%" stop-color="#F2A46F" />
+      <stop offset="100%" stop-color="#EE827C" />
+    </linearGradient>
+    <linearGradient id="wave-cool" x1="16" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A684E8" />
+      <stop offset="50%" stop-color="#5FB4E0" />
+      <stop offset="100%" stop-color="#B69CE0" />
+    </linearGradient>
+
+    <!-- Laser beam: chromatic dispersion tail (lilac -> coral -> amber) + blazing white core -->
+    <linearGradient id="primary-plasma" x1="-196" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E7EE6" stop-opacity="0" />
+      <stop offset="20%" stop-color="#A684E8" stop-opacity="0.55" />
+      <stop offset="52%" stop-color="#E8635E" stop-opacity="0.92" />
+      <stop offset="78%" stop-color="#F2A874" stop-opacity="1" />
+      <stop offset="88%" stop-color="#FFD8D2" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#EE827C" stop-opacity="0" />
+      <animate attributeName="x1" values="-196;-196;520;520" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0;0;716;716" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <linearGradient id="primary-core" x1="-196" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A684E8" stop-opacity="0" />
+      <stop offset="30%" stop-color="#EE827C" stop-opacity="0.55" />
+      <stop offset="70%" stop-color="#FFE1DC" stop-opacity="0.96" />
+      <stop offset="84%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="93%" stop-color="#FFD8D2" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#EE827C" stop-opacity="0" />
+      <animate attributeName="x1" values="-196;-196;520;520" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0;0;716;716" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <!-- Anamorphic leading optical star -->
+    <radialGradient id="tip-star" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="35%" stop-color="#FFE0D8" stop-opacity="0.9" />
+      <stop offset="72%" stop-color="#E8635E" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E8635E" stop-opacity="0" />
+    </radialGradient>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .fx-motion { display: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Clean, balanced, uniform resting horizon line -->
+  <line x1="16" y1="16" x2="504" y2="16" stroke="url(#base-line)" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Single consistent high-energy photonic laser pulse -->
+  <g class="fx-motion" mask="url(#horizon-mask)">
+    <!-- Twin intertwining photonic energy helix waves -->
+    <g mask="url(#helix-mask)">
+      <path d="M16.0 16.00 Q20.0 17.52 22.0 18.17 Q24.0 18.83 26.0 19.29 Q28.0 19.76 30.0 19.97 Q32.0 20.18 34.0 20.11 Q36.0 20.04 38.0 19.70 Q40.0 19.35 42.0 18.78 Q44.0 18.21 46.0 17.49 Q48.0 16.77 50.0 16.00 Q52.0 15.23 54.0 14.51 Q56.0 13.79 58.0 13.22 Q60.0 12.65 62.0 12.30 Q64.0 11.96 66.0 11.89 Q68.0 11.82 70.0 12.03 Q72.0 12.24 74.0 12.71 Q76.0 13.17 78.0 13.83 Q80.0 14.48 82.0 15.24 Q84.0 16.00 86.0 16.76 Q88.0 17.52 90.0 18.17 Q92.0 18.83 94.0 19.29 Q96.0 19.76 98.0 19.97 Q100.0 20.18 102.0 20.11 Q104.0 20.04 106.0 19.70 Q108.0 19.35 110.0 18.78 Q112.0 18.21 114.0 17.49 Q116.0 16.77 118.0 16.00 Q120.0 15.23 122.0 14.51 Q124.0 13.79 126.0 13.22 Q128.0 12.65 130.0 12.30 Q132.0 11.96 134.0 11.89 Q136.0 11.82 138.0 12.03 Q140.0 12.24 142.0 12.71 Q144.0 13.17 146.0 13.83 Q148.0 14.48 150.0 15.24 Q152.0 16.00 154.0 16.76 Q156.0 17.52 158.0 18.17 Q160.0 18.83 162.0 19.29 Q164.0 19.76 166.0 19.97 Q168.0 20.18 170.0 20.11 Q172.0 20.04 174.0 19.70 Q176.0 19.35 178.0 18.78 Q180.0 18.21 182.0 17.49 Q184.0 16.77 186.0 16.00 Q188.0 15.23 190.0 14.51 Q192.0 13.79 194.0 13.22 Q196.0 12.65 198.0 12.30 Q200.0 11.96 202.0 11.89 Q204.0 11.82 206.0 12.03 Q208.0 12.24 210.0 12.71 Q212.0 13.17 214.0 13.83 Q216.0 14.48 218.0 15.24 Q220.0 16.00 222.0 16.76 Q224.0 17.52 226.0 18.17 Q228.0 18.83 230.0 19.29 Q232.0 19.76 234.0 19.97 Q236.0 20.18 238.0 20.11 Q240.0 20.04 242.0 19.70 Q244.0 19.35 246.0 18.78 Q248.0 18.21 250.0 17.49 Q252.0 16.77 254.0 16.00 Q256.0 15.23 258.0 14.51 Q260.0 13.79 262.0 13.22 Q264.0 12.65 266.0 12.30 Q268.0 11.96 270.0 11.89 Q272.0 11.82 274.0 12.03 Q276.0 12.24 278.0 12.71 Q280.0 13.17 282.0 13.83 Q284.0 14.48 286.0 15.24 Q288.0 16.00 290.0 16.76 Q292.0 17.52 294.0 18.17 Q296.0 18.83 298.0 19.29 Q300.0 19.76 302.0 19.97 Q304.0 20.18 306.0 20.11 Q308.0 20.04 310.0 19.70 Q312.0 19.35 314.0 18.78 Q316.0 18.21 318.0 17.49 Q320.0 16.77 322.0 16.00 Q324.0 15.23 326.0 14.51 Q328.0 13.79 330.0 13.22 Q332.0 12.65 334.0 12.30 Q336.0 11.96 338.0 11.89 Q340.0 11.82 342.0 12.03 Q344.0 12.24 346.0 12.71 Q348.0 13.17 350.0 13.83 Q352.0 14.48 354.0 15.24 Q356.0 16.00 358.0 16.76 Q360.0 17.52 362.0 18.17 Q364.0 18.83 366.0 19.29 Q368.0 19.76 370.0 19.97 Q372.0 20.18 374.0 20.11 Q376.0 20.04 378.0 19.70 Q380.0 19.35 382.0 18.78 Q384.0 18.21 386.0 17.49 Q388.0 16.77 390.0 16.00 Q392.0 15.23 394.0 14.51 Q396.0 13.79 398.0 13.22 Q400.0 12.65 402.0 12.30 Q404.0 11.96 406.0 11.89 Q408.0 11.82 410.0 12.03 Q412.0 12.24 414.0 12.71 Q416.0 13.17 418.0 13.83 Q420.0 14.48 422.0 15.24 Q424.0 16.00 426.0 16.76 Q428.0 17.52 430.0 18.17 Q432.0 18.83 434.0 19.29 Q436.0 19.76 438.0 19.97 Q440.0 20.18 442.0 20.11 Q444.0 20.04 446.0 19.70 Q448.0 19.35 450.0 18.78 Q452.0 18.21 454.0 17.49 Q456.0 16.77 458.0 16.00 Q460.0 15.23 462.0 14.51 Q464.0 13.79 466.0 13.22 Q468.0 12.65 470.0 12.30 Q472.0 11.96 474.0 11.89 Q476.0 11.82 478.0 12.03 Q480.0 12.24 482.0 12.71 Q484.0 13.17 486.0 13.83 Q488.0 14.48 490.0 15.24 Q492.0 16.00 494.0 16.76 Q496.0 17.52 498.0 18.17 Q500.0 18.83 502.0 19.29 L504.0 19.76" stroke="url(#wave-warm)" stroke-width="2.4" opacity="0.50" filter="url(#beam-glow)" />
+      <path d="M16.0 16.00 Q20.0 17.52 22.0 18.17 Q24.0 18.83 26.0 19.29 Q28.0 19.76 30.0 19.97 Q32.0 20.18 34.0 20.11 Q36.0 20.04 38.0 19.70 Q40.0 19.35 42.0 18.78 Q44.0 18.21 46.0 17.49 Q48.0 16.77 50.0 16.00 Q52.0 15.23 54.0 14.51 Q56.0 13.79 58.0 13.22 Q60.0 12.65 62.0 12.30 Q64.0 11.96 66.0 11.89 Q68.0 11.82 70.0 12.03 Q72.0 12.24 74.0 12.71 Q76.0 13.17 78.0 13.83 Q80.0 14.48 82.0 15.24 Q84.0 16.00 86.0 16.76 Q88.0 17.52 90.0 18.17 Q92.0 18.83 94.0 19.29 Q96.0 19.76 98.0 19.97 Q100.0 20.18 102.0 20.11 Q104.0 20.04 106.0 19.70 Q108.0 19.35 110.0 18.78 Q112.0 18.21 114.0 17.49 Q116.0 16.77 118.0 16.00 Q120.0 15.23 122.0 14.51 Q124.0 13.79 126.0 13.22 Q128.0 12.65 130.0 12.30 Q132.0 11.96 134.0 11.89 Q136.0 11.82 138.0 12.03 Q140.0 12.24 142.0 12.71 Q144.0 13.17 146.0 13.83 Q148.0 14.48 150.0 15.24 Q152.0 16.00 154.0 16.76 Q156.0 17.52 158.0 18.17 Q160.0 18.83 162.0 19.29 Q164.0 19.76 166.0 19.97 Q168.0 20.18 170.0 20.11 Q172.0 20.04 174.0 19.70 Q176.0 19.35 178.0 18.78 Q180.0 18.21 182.0 17.49 Q184.0 16.77 186.0 16.00 Q188.0 15.23 190.0 14.51 Q192.0 13.79 194.0 13.22 Q196.0 12.65 198.0 12.30 Q200.0 11.96 202.0 11.89 Q204.0 11.82 206.0 12.03 Q208.0 12.24 210.0 12.71 Q212.0 13.17 214.0 13.83 Q216.0 14.48 218.0 15.24 Q220.0 16.00 222.0 16.76 Q224.0 17.52 226.0 18.17 Q228.0 18.83 230.0 19.29 Q232.0 19.76 234.0 19.97 Q236.0 20.18 238.0 20.11 Q240.0 20.04 242.0 19.70 Q244.0 19.35 246.0 18.78 Q248.0 18.21 250.0 17.49 Q252.0 16.77 254.0 16.00 Q256.0 15.23 258.0 14.51 Q260.0 13.79 262.0 13.22 Q264.0 12.65 266.0 12.30 Q268.0 11.96 270.0 11.89 Q272.0 11.82 274.0 12.03 Q276.0 12.24 278.0 12.71 Q280.0 13.17 282.0 13.83 Q284.0 14.48 286.0 15.24 Q288.0 16.00 290.0 16.76 Q292.0 17.52 294.0 18.17 Q296.0 18.83 298.0 19.29 Q300.0 19.76 302.0 19.97 Q304.0 20.18 306.0 20.11 Q308.0 20.04 310.0 19.70 Q312.0 19.35 314.0 18.78 Q316.0 18.21 318.0 17.49 Q320.0 16.77 322.0 16.00 Q324.0 15.23 326.0 14.51 Q328.0 13.79 330.0 13.22 Q332.0 12.65 334.0 12.30 Q336.0 11.96 338.0 11.89 Q340.0 11.82 342.0 12.03 Q344.0 12.24 346.0 12.71 Q348.0 13.17 350.0 13.83 Q352.0 14.48 354.0 15.24 Q356.0 16.00 358.0 16.76 Q360.0 17.52 362.0 18.17 Q364.0 18.83 366.0 19.29 Q368.0 19.76 370.0 19.97 Q372.0 20.18 374.0 20.11 Q376.0 20.04 378.0 19.70 Q380.0 19.35 382.0 18.78 Q384.0 18.21 386.0 17.49 Q388.0 16.77 390.0 16.00 Q392.0 15.23 394.0 14.51 Q396.0 13.79 398.0 13.22 Q400.0 12.65 402.0 12.30 Q404.0 11.96 406.0 11.89 Q408.0 11.82 410.0 12.03 Q412.0 12.24 414.0 12.71 Q416.0 13.17 418.0 13.83 Q420.0 14.48 422.0 15.24 Q424.0 16.00 426.0 16.76 Q428.0 17.52 430.0 18.17 Q432.0 18.83 434.0 19.29 Q436.0 19.76 438.0 19.97 Q440.0 20.18 442.0 20.11 Q444.0 20.04 446.0 19.70 Q448.0 19.35 450.0 18.78 Q452.0 18.21 454.0 17.49 Q456.0 16.77 458.0 16.00 Q460.0 15.23 462.0 14.51 Q464.0 13.79 466.0 13.22 Q468.0 12.65 470.0 12.30 Q472.0 11.96 474.0 11.89 Q476.0 11.82 478.0 12.03 Q480.0 12.24 482.0 12.71 Q484.0 13.17 486.0 13.83 Q488.0 14.48 490.0 15.24 Q492.0 16.00 494.0 16.76 Q496.0 17.52 498.0 18.17 Q500.0 18.83 502.0 19.29 L504.0 19.76" stroke="url(#wave-warm)" stroke-width="1.05" opacity="0.88" />
+      <path d="M16.0 13.58 Q20.0 12.59 22.0 12.33 Q24.0 12.07 26.0 12.07 Q28.0 12.07 30.0 12.34 Q32.0 12.61 34.0 13.10 Q36.0 13.60 38.0 14.26 Q40.0 14.92 42.0 15.65 Q44.0 16.38 46.0 17.09 Q48.0 17.79 50.0 18.38 Q52.0 18.96 54.0 19.35 Q56.0 19.73 58.0 19.87 Q60.0 20.00 62.0 19.86 Q64.0 19.73 66.0 19.34 Q68.0 18.95 70.0 18.36 Q72.0 17.77 74.0 17.06 Q76.0 16.36 78.0 15.62 Q80.0 14.89 82.0 14.24 Q84.0 13.58 86.0 13.09 Q88.0 12.59 90.0 12.33 Q92.0 12.07 94.0 12.07 Q96.0 12.07 98.0 12.34 Q100.0 12.61 102.0 13.10 Q104.0 13.60 106.0 14.26 Q108.0 14.92 110.0 15.65 Q112.0 16.38 114.0 17.09 Q116.0 17.79 118.0 18.38 Q120.0 18.96 122.0 19.35 Q124.0 19.73 126.0 19.87 Q128.0 20.00 130.0 19.86 Q132.0 19.73 134.0 19.34 Q136.0 18.95 138.0 18.36 Q140.0 17.77 142.0 17.06 Q144.0 16.36 146.0 15.62 Q148.0 14.89 150.0 14.24 Q152.0 13.58 154.0 13.09 Q156.0 12.59 158.0 12.33 Q160.0 12.07 162.0 12.07 Q164.0 12.07 166.0 12.34 Q168.0 12.61 170.0 13.10 Q172.0 13.60 174.0 14.26 Q176.0 14.92 178.0 15.65 Q180.0 16.38 182.0 17.09 Q184.0 17.79 186.0 18.38 Q188.0 18.96 190.0 19.35 Q192.0 19.73 194.0 19.87 Q196.0 20.00 198.0 19.86 Q200.0 19.73 202.0 19.34 Q204.0 18.95 206.0 18.36 Q208.0 17.77 210.0 17.06 Q212.0 16.36 214.0 15.62 Q216.0 14.89 218.0 14.24 Q220.0 13.58 222.0 13.09 Q224.0 12.59 226.0 12.33 Q228.0 12.07 230.0 12.07 Q232.0 12.07 234.0 12.34 Q236.0 12.61 238.0 13.10 Q240.0 13.60 242.0 14.26 Q244.0 14.92 246.0 15.65 Q248.0 16.38 250.0 17.09 Q252.0 17.79 254.0 18.38 Q256.0 18.96 258.0 19.35 Q260.0 19.73 262.0 19.87 Q264.0 20.00 266.0 19.86 Q268.0 19.73 270.0 19.34 Q272.0 18.95 274.0 18.36 Q276.0 17.77 278.0 17.06 Q280.0 16.36 282.0 15.62 Q284.0 14.89 286.0 14.24 Q288.0 13.58 290.0 13.09 Q292.0 12.59 294.0 12.33 Q296.0 12.07 298.0 12.07 Q300.0 12.07 302.0 12.34 Q304.0 12.61 306.0 13.10 Q308.0 13.60 310.0 14.26 Q312.0 14.92 314.0 15.65 Q316.0 16.38 318.0 17.09 Q320.0 17.79 322.0 18.38 Q324.0 18.96 326.0 19.35 Q328.0 19.73 330.0 19.87 Q332.0 20.00 334.0 19.86 Q336.0 19.73 338.0 19.34 Q340.0 18.95 342.0 18.36 Q344.0 17.77 346.0 17.06 Q348.0 16.36 350.0 15.62 Q352.0 14.89 354.0 14.24 Q356.0 13.58 358.0 13.09 Q360.0 12.59 362.0 12.33 Q364.0 12.07 366.0 12.07 Q368.0 12.07 370.0 12.34 Q372.0 12.61 374.0 13.10 Q376.0 13.60 378.0 14.26 Q380.0 14.92 382.0 15.65 Q384.0 16.38 386.0 17.09 Q388.0 17.79 390.0 18.38 Q392.0 18.96 394.0 19.35 Q396.0 19.73 398.0 19.87 Q400.0 20.00 402.0 19.86 Q404.0 19.73 406.0 19.34 Q408.0 18.95 410.0 18.36 Q412.0 17.77 414.0 17.06 Q416.0 16.36 418.0 15.62 Q420.0 14.89 422.0 14.24 Q424.0 13.58 426.0 13.09 Q428.0 12.59 430.0 12.33 Q432.0 12.07 434.0 12.07 Q436.0 12.07 438.0 12.34 Q440.0 12.61 442.0 13.10 Q444.0 13.60 446.0 14.26 Q448.0 14.92 450.0 15.65 Q452.0 16.38 454.0 17.09 Q456.0 17.79 458.0 18.38 Q460.0 18.96 462.0 19.35 Q464.0 19.73 466.0 19.87 Q468.0 20.00 470.0 19.86 Q472.0 19.73 474.0 19.34 Q476.0 18.95 478.0 18.36 Q480.0 17.77 482.0 17.06 Q484.0 16.36 486.0 15.62 Q488.0 14.89 490.0 14.24 Q492.0 13.58 494.0 13.09 Q496.0 12.59 498.0 12.33 Q500.0 12.07 502.0 12.07 L504.0 12.07" stroke="url(#wave-cool)" stroke-width="2.2" opacity="0.48" filter="url(#beam-glow)" />
+      <path d="M16.0 13.58 Q20.0 12.59 22.0 12.33 Q24.0 12.07 26.0 12.07 Q28.0 12.07 30.0 12.34 Q32.0 12.61 34.0 13.10 Q36.0 13.60 38.0 14.26 Q40.0 14.92 42.0 15.65 Q44.0 16.38 46.0 17.09 Q48.0 17.79 50.0 18.38 Q52.0 18.96 54.0 19.35 Q56.0 19.73 58.0 19.87 Q60.0 20.00 62.0 19.86 Q64.0 19.73 66.0 19.34 Q68.0 18.95 70.0 18.36 Q72.0 17.77 74.0 17.06 Q76.0 16.36 78.0 15.62 Q80.0 14.89 82.0 14.24 Q84.0 13.58 86.0 13.09 Q88.0 12.59 90.0 12.33 Q92.0 12.07 94.0 12.07 Q96.0 12.07 98.0 12.34 Q100.0 12.61 102.0 13.10 Q104.0 13.60 106.0 14.26 Q108.0 14.92 110.0 15.65 Q112.0 16.38 114.0 17.09 Q116.0 17.79 118.0 18.38 Q120.0 18.96 122.0 19.35 Q124.0 19.73 126.0 19.87 Q128.0 20.00 130.0 19.86 Q132.0 19.73 134.0 19.34 Q136.0 18.95 138.0 18.36 Q140.0 17.77 142.0 17.06 Q144.0 16.36 146.0 15.62 Q148.0 14.89 150.0 14.24 Q152.0 13.58 154.0 13.09 Q156.0 12.59 158.0 12.33 Q160.0 12.07 162.0 12.07 Q164.0 12.07 166.0 12.34 Q168.0 12.61 170.0 13.10 Q172.0 13.60 174.0 14.26 Q176.0 14.92 178.0 15.65 Q180.0 16.38 182.0 17.09 Q184.0 17.79 186.0 18.38 Q188.0 18.96 190.0 19.35 Q192.0 19.73 194.0 19.87 Q196.0 20.00 198.0 19.86 Q200.0 19.73 202.0 19.34 Q204.0 18.95 206.0 18.36 Q208.0 17.77 210.0 17.06 Q212.0 16.36 214.0 15.62 Q216.0 14.89 218.0 14.24 Q220.0 13.58 222.0 13.09 Q224.0 12.59 226.0 12.33 Q228.0 12.07 230.0 12.07 Q232.0 12.07 234.0 12.34 Q236.0 12.61 238.0 13.10 Q240.0 13.60 242.0 14.26 Q244.0 14.92 246.0 15.65 Q248.0 16.38 250.0 17.09 Q252.0 17.79 254.0 18.38 Q256.0 18.96 258.0 19.35 Q260.0 19.73 262.0 19.87 Q264.0 20.00 266.0 19.86 Q268.0 19.73 270.0 19.34 Q272.0 18.95 274.0 18.36 Q276.0 17.77 278.0 17.06 Q280.0 16.36 282.0 15.62 Q284.0 14.89 286.0 14.24 Q288.0 13.58 290.0 13.09 Q292.0 12.59 294.0 12.33 Q296.0 12.07 298.0 12.07 Q300.0 12.07 302.0 12.34 Q304.0 12.61 306.0 13.10 Q308.0 13.60 310.0 14.26 Q312.0 14.92 314.0 15.65 Q316.0 16.38 318.0 17.09 Q320.0 17.79 322.0 18.38 Q324.0 18.96 326.0 19.35 Q328.0 19.73 330.0 19.87 Q332.0 20.00 334.0 19.86 Q336.0 19.73 338.0 19.34 Q340.0 18.95 342.0 18.36 Q344.0 17.77 346.0 17.06 Q348.0 16.36 350.0 15.62 Q352.0 14.89 354.0 14.24 Q356.0 13.58 358.0 13.09 Q360.0 12.59 362.0 12.33 Q364.0 12.07 366.0 12.07 Q368.0 12.07 370.0 12.34 Q372.0 12.61 374.0 13.10 Q376.0 13.60 378.0 14.26 Q380.0 14.92 382.0 15.65 Q384.0 16.38 386.0 17.09 Q388.0 17.79 390.0 18.38 Q392.0 18.96 394.0 19.35 Q396.0 19.73 398.0 19.87 Q400.0 20.00 402.0 19.86 Q404.0 19.73 406.0 19.34 Q408.0 18.95 410.0 18.36 Q412.0 17.77 414.0 17.06 Q416.0 16.36 418.0 15.62 Q420.0 14.89 422.0 14.24 Q424.0 13.58 426.0 13.09 Q428.0 12.59 430.0 12.33 Q432.0 12.07 434.0 12.07 Q436.0 12.07 438.0 12.34 Q440.0 12.61 442.0 13.10 Q444.0 13.60 446.0 14.26 Q448.0 14.92 450.0 15.65 Q452.0 16.38 454.0 17.09 Q456.0 17.79 458.0 18.38 Q460.0 18.96 462.0 19.35 Q464.0 19.73 466.0 19.87 Q468.0 20.00 470.0 19.86 Q472.0 19.73 474.0 19.34 Q476.0 18.95 478.0 18.36 Q480.0 17.77 482.0 17.06 Q484.0 16.36 486.0 15.62 Q488.0 14.89 490.0 14.24 Q492.0 13.58 494.0 13.09 Q496.0 12.59 498.0 12.33 Q500.0 12.07 502.0 12.07 L504.0 12.07" stroke="url(#wave-cool)" stroke-width="0.95" opacity="0.84" />
+    </g>
+
+    <!-- Blazing straight laser bolt (plasma aura + focused beam + white-hot core) -->
+    <line x1="16" y1="16" x2="504" y2="16" stroke="url(#primary-plasma)" stroke-width="8" opacity="0.68" filter="url(#plasma-glow)" />
+    <line x1="16" y1="16" x2="504" y2="16" stroke="url(#primary-plasma)" stroke-width="2.8" opacity="0.92" filter="url(#beam-glow)" />
+    <line x1="16" y1="16" x2="504" y2="16" stroke="url(#primary-core)" stroke-width="1.5" opacity="1" />
+
+    <!-- Traveling 4-point cinematic star-flare locked to the laser tip -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0837;0.1206;0.4967;0.5335;1" dur="2.8s" repeatCount="indefinite" />
+      <ellipse cx="-31.4" cy="16" rx="22" ry="2.2" fill="url(#tip-star)" filter="url(#spark-glow)">
+        <animate attributeName="cx" values="-31.4;-31.4;684.6;684.6" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="-31.4" cy="16" rx="1.6" ry="8.5" fill="url(#tip-star)" filter="url(#beam-glow)" opacity="0.85">
+        <animate attributeName="cx" values="-31.4;-31.4;684.6;684.6" keyTimes="0;0.04;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      </ellipse>
+    </g>
+
+    <!-- Microscopic photonic sparks peeling off in the laser wake -->
+    <g>
+      <circle cx="86" cy="16" r="1.25" fill="#EE827C" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.1432;0.1662;0.3282;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="86;86;100;100" keyTimes="0;0.1482;0.3282;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;8.8;8.8" keyTimes="0;0.1482;0.3282;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.25;1.25;0.25;0.25" keyTimes="0;0.1482;0.3282;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="138" cy="16" r="1.15" fill="#F2B582" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.1912;0.2142;0.3762;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="138;138;150;150" keyTimes="0;0.1962;0.3762;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;22.8;22.8" keyTimes="0;0.1962;0.3762;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.15;1.15;0.25;0.25" keyTimes="0;0.1962;0.3762;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="196" cy="16" r="1.3" fill="#A684E8" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.2446;0.2676;0.4296;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="196;196;211;211" keyTimes="0;0.2496;0.4296;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;8;8" keyTimes="0;0.2496;0.4296;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.3;1.3;0.25;0.25" keyTimes="0;0.2496;0.4296;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="248" cy="16" r="1.2" fill="#EE827C" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.2925;0.3155;0.4775;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="248;248;261;261" keyTimes="0;0.2975;0.4775;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;23.4;23.4" keyTimes="0;0.2975;0.4775;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.2;1.2;0.25;0.25" keyTimes="0;0.2975;0.4775;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="296" cy="16" r="1.2" fill="#5FB4E0" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.3368;0.3598;0.5218;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="296;296;310;310" keyTimes="0;0.3418;0.5218;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;9.4;9.4" keyTimes="0;0.3418;0.5218;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.2;1.2;0.25;0.25" keyTimes="0;0.3418;0.5218;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="348" cy="16" r="1.3" fill="#F2B582" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.3847;0.4077;0.5697;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="348;348;363;363" keyTimes="0;0.3897;0.5697;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;24.2;24.2" keyTimes="0;0.3897;0.5697;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.3;1.3;0.25;0.25" keyTimes="0;0.3897;0.5697;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="398" cy="16" r="1.15" fill="#A684E8" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.4308;0.4538;0.6158;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="398;398;411;411" keyTimes="0;0.4358;0.6158;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;8.6;8.6" keyTimes="0;0.4358;0.6158;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.15;1.15;0.25;0.25" keyTimes="0;0.4358;0.6158;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="444" cy="16" r="1.1" fill="#EE827C" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.4732;0.4962;0.6582;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="444;444;455;455" keyTimes="0;0.4782;0.6582;1" calcMode="spline" keySplines="0 0 1 1;0.18 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="cy" values="16;16;22.4;22.4" keyTimes="0;0.4782;0.6582;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.85 0.35 1;0 0 1 1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="r" values="1.1;1.1;0.25;0.25" keyTimes="0;0.4782;0.6582;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+    </g>
+  </g>
+</svg>
