@@ -1,30 +1,42 @@
 from __future__ import annotations
 
 import base64
+import html
 import json
 import os
 import re
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
+from pathlib import Path
 
 
-START_MARKER = "<!-- waka-coding-start -->"
-END_MARKER = "<!-- waka-coding-end -->"
 WAKATIME_ALL_TIME_URL = "https://wakatime.com/api/v1/users/current/stats/all_time"
 BADGE_LABEL = "coding"
-BADGE_COLOR = "ee827c"
+DEFAULT_DARK_BADGE_PATH = "assets/badges/coding-dark.svg"
+DEFAULT_LIGHT_BADGE_PATH = "assets/badges/coding-light.svg"
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/131.0.0.0 Safari/537.36"
 )
 
-
-def encode_shields_segment(value: str) -> str:
-    escaped = value.replace("-", "--").replace("_", "__")
-    return urllib.parse.quote(escaped, safe="")
+THEMES = {
+    "dark": {
+        "bg": "#1B1B1D",
+        "border": "#ffffff2e",
+        "icon": "#ffffff",
+        "label": "#ffffff",
+        "pill": "#EE827C",
+    },
+    "light": {
+        "bg": "#ffffff",
+        "border": "#d4d4d8",
+        "icon": "#52525b",
+        "label": "#333333",
+        "pill": "#CE514F",
+    },
+}
 
 
 def format_hours_only(human_readable: str) -> str:
@@ -46,23 +58,71 @@ def extract_total_time(stats: dict) -> str:
     return format_hours_only(total)
 
 
-def build_coding_badge(total_time: str) -> str:
-    encoded_label = encode_shields_segment(BADGE_LABEL)
-    encoded_time = encode_shields_segment(total_time)
-    url = (
-        f"https://img.shields.io/badge/"
-        f"{encoded_label}-{encoded_time}-{BADGE_COLOR}?style=flat"
+def _estimate_text_width(text: str) -> float:
+    width = 0.0
+    for ch in text:
+        if ch.isdigit():
+            width += 7.1
+        elif ch in " ,.:;ilIj1":
+            width += 3.6
+        elif ch in "mwMW":
+            width += 9.5
+        elif ch.isupper():
+            width += 7.8
+        else:
+            width += 6.4
+    return width
+
+
+def render_coding_svg(total_time: str, *, theme: str = "dark") -> str:
+    if theme not in THEMES:
+        raise ValueError(f"Unsupported theme: {theme}")
+
+    palette = THEMES[theme]
+    pill_x = 73
+    pill_w = max(40, round(_estimate_text_width(total_time) + 18))
+    total_w = pill_x + pill_w + 5
+    pill_cx = pill_x + pill_w / 2
+    escaped_time = html.escape(total_time)
+    aria_label = html.escape(f"{BADGE_LABEL}: {total_time}")
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="32" '
+        f'viewBox="0 0 {total_w} 32" role="img" aria-label="{aria_label}">\n'
+        f"  <title>{aria_label}</title>\n"
+        f'  <rect x=".5" y=".5" width="{total_w - 1}" height="31" rx="8" '
+        f'fill="{palette["bg"]}" stroke="{palette["border"]}" />\n'
+        f'  <rect x="{pill_x}" y="5" width="{pill_w}" height="22" rx="5" '
+        f'fill="{palette["pill"]}" stroke="#ffffff24" />\n'
+        f'  <g fill="none" stroke="{palette["icon"]}" stroke-width="1.4" '
+        f'stroke-linecap="round" stroke-linejoin="round" opacity=".8">\n'
+        f'    <circle cx="14.5" cy="16" r="5.25" />\n'
+        f'    <path d="M14.5 13v3.25l2.2 1.3" />\n'
+        f"  </g>\n"
+        f'  <g font-family="ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" '
+        f'font-size="12" font-weight="500">\n'
+        f'    <text x="27" y="20.25" fill="{palette["label"]}">{BADGE_LABEL}</text>\n'
+        f'    <text x="{pill_cx:g}" y="20.25" fill="#ffffff" text-anchor="middle">{escaped_time}</text>\n'
+        f"  </g>\n"
+        f"</svg>\n"
     )
-    return f'<img alt="{BADGE_LABEL}" src="{url}" />'
 
 
-def replace_badge(readme: str, badge: str) -> str:
-    start = readme.find(START_MARKER)
-    end = readme.find(END_MARKER)
-    if start == -1 or end == -1 or end < start:
-        raise ValueError("README missing waka-coding markers")
-
-    return f"{readme[: start + len(START_MARKER)]}{badge}{readme[end:]}"
+def write_coding_badges(
+    total_time: str,
+    *,
+    dark_path: str | Path = DEFAULT_DARK_BADGE_PATH,
+    light_path: str | Path = DEFAULT_LIGHT_BADGE_PATH,
+) -> bool:
+    changed = False
+    for theme, target in (("dark", Path(dark_path)), ("light", Path(light_path))):
+        svg = render_coding_svg(total_time, theme=theme)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        existing = target.read_text(encoding="utf-8") if target.exists() else None
+        if existing != svg:
+            target.write_text(svg, encoding="utf-8")
+            changed = True
+    return changed
 
 
 def _has_total(payload: dict) -> bool:
@@ -113,7 +173,11 @@ def fetch_wakatime_all_time(
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
                     payload = json.loads(response.read().decode())
-                    data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
+                    data = (
+                        payload.get("data")
+                        if isinstance(payload.get("data"), dict)
+                        else {}
+                    )
                     cached_at = payload.get("cached_at") or data.get("modified_at")
                     print(
                         f"[wakatime] attempt {attempt + 1}/{retries}: "
@@ -154,21 +218,23 @@ def fetch_wakatime_all_time(
 
 
 def main() -> None:
-    readme_path = os.environ.get("README", "README.md")
+    dark_path = os.environ.get("CODING_BADGE_DARK", DEFAULT_DARK_BADGE_PATH)
+    light_path = os.environ.get("CODING_BADGE_LIGHT", DEFAULT_LIGHT_BADGE_PATH)
     stats = fetch_wakatime_all_time(os.environ.get("WAKATIME_API_KEY"))
     total_time = extract_total_time(stats)
-    badge = build_coding_badge(total_time)
+    changed = write_coding_badges(
+        total_time,
+        dark_path=dark_path,
+        light_path=light_path,
+    )
 
-    with open(readme_path, encoding="utf-8") as f:
-        readme = f.read()
-
-    updated = replace_badge(readme, badge)
-    if updated != readme:
-        with open(readme_path, "w", encoding="utf-8") as f:
-            f.write(updated)
-        print(f"[wakatime] updated {readme_path} -> {total_time}", flush=True)
+    if changed:
+        print(
+            f"[wakatime] updated {dark_path}, {light_path} -> {total_time}",
+            flush=True,
+        )
     else:
-        print(f"[wakatime] {readme_path} unchanged ({total_time})", flush=True)
+        print(f"[wakatime] coding badges unchanged ({total_time})", flush=True)
 
 
 if __name__ == "__main__":

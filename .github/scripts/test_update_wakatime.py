@@ -1,16 +1,16 @@
 import json
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
 from unittest.mock import patch
 
 from update_wakatime import (
-    END_MARKER,
-    START_MARKER,
-    build_coding_badge,
-    encode_shields_segment,
     extract_total_time,
     fetch_wakatime_all_time,
     format_hours_only,
-    replace_badge,
+    render_coding_svg,
+    write_coding_badges,
 )
 
 
@@ -30,16 +30,6 @@ class FakeResponse:
 
 
 class UpdateWakaTimeTests(unittest.TestCase):
-    def test_encode_shields_segment(self):
-        self.assertEqual(
-            encode_shields_segment("1,234 hrs 56 mins"),
-            "1%2C234%20hrs%2056%20mins",
-        )
-        self.assertEqual(
-            encode_shields_segment("a-b_c"),
-            "a--b__c",
-        )
-
     def test_format_hours_only(self):
         self.assertEqual(format_hours_only("1,234 hrs 56 mins"), "1,234 hrs")
         self.assertEqual(format_hours_only("1 hr 1 min"), "1 hr")
@@ -59,36 +49,47 @@ class UpdateWakaTimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract_total_time({"data": {}})
 
-    def test_build_coding_badge(self):
-        badge = build_coding_badge("1,234 hrs")
-        self.assertEqual(
-            badge,
-            '<img alt="coding" '
-            'src="https://img.shields.io/badge/coding-1%2C234%20hrs-ee827c?style=flat" />',
-        )
+    def test_render_coding_svg_dark_and_light(self):
+        dark_svg = render_coding_svg("2,358 hrs", theme="dark")
+        light_svg = render_coding_svg("2,358 hrs", theme="light")
 
-    def test_replace_badge_inline_preserves_heading(self):
-        readme = (
-            '<p align="right">\n'
-            '  <img align="left" width="180" height="25" src="hi.svg" />\n'
-            '  <img alt="ViewCount" src="v.svg" />\n'
-            f"  {START_MARKER}old{END_MARKER}\n"
-            "</p>\n"
-        )
-        badge = build_coding_badge("1,234 hrs")
-        updated = replace_badge(readme, badge)
-        self.assertEqual(
-            updated,
-            '<p align="right">\n'
-            '  <img align="left" width="180" height="25" src="hi.svg" />\n'
-            '  <img alt="ViewCount" src="v.svg" />\n'
-            f"  {START_MARKER}{badge}{END_MARKER}\n"
-            "</p>\n",
-        )
+        dark_root = ET.fromstring(dark_svg)
+        light_root = ET.fromstring(light_svg)
 
-    def test_replace_badge_missing_markers_raises(self):
+        self.assertEqual(dark_root.attrib["aria-label"], "coding: 2,358 hrs")
+        self.assertEqual(light_root.attrib["aria-label"], "coding: 2,358 hrs")
+        self.assertIn('fill="#1B1B1D"', dark_svg)
+        self.assertIn('fill="#EE827C"', dark_svg)
+        self.assertIn('fill="#ffffff" stroke="#d4d4d8"', light_svg)
+        self.assertIn('fill="#CE514F"', light_svg)
+        self.assertIn('fill="#333333"', light_svg)
+        self.assertIn(">2,358 hrs</text>", dark_svg)
+
+    def test_render_coding_svg_scales_width_for_longer_values(self):
+        short_root = ET.fromstring(render_coding_svg("9 hrs", theme="dark"))
+        long_root = ET.fromstring(render_coding_svg("12,345 hrs", theme="dark"))
+        self.assertLess(int(short_root.attrib["width"]), int(long_root.attrib["width"]))
+
+    def test_render_coding_svg_invalid_theme_raises(self):
         with self.assertRaises(ValueError):
-            replace_badge("### Hi", "badge")
+            render_coding_svg("100 hrs", theme="sepia")
+
+    def test_write_coding_badges_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dark = Path(tmp) / "coding-dark.svg"
+            light = Path(tmp) / "coding-light.svg"
+
+            self.assertTrue(
+                write_coding_badges("2,358 hrs", dark_path=dark, light_path=light)
+            )
+            self.assertFalse(
+                write_coding_badges("2,358 hrs", dark_path=dark, light_path=light)
+            )
+            self.assertTrue(
+                write_coding_badges("2,360 hrs", dark_path=dark, light_path=light)
+            )
+            self.assertIn("2,360 hrs", dark.read_text(encoding="utf-8"))
+            self.assertIn("2,360 hrs", light.read_text(encoding="utf-8"))
 
     def test_fetch_retries_on_pending_202(self):
         responses = iter(

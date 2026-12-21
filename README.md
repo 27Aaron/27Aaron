@@ -4,8 +4,16 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/headers/greeting-light.svg" />
     <img align="left" width="132" height="24" alt="Hi I'm Aaron" src="./assets/headers/greeting-dark.svg" />
   </picture>
-  <img alt="views" src="https://komarev.com/ghpvc/?username=27Aaron&label=views&color=ee827c&style=flat&base=234" />
-  <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C358%20hrs-ee827c?style=flat" /><!-- waka-coding-end -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern&label=views&base=999&label-color=%231B1B1D&color=%23EE827C" />
+    <source media="(prefers-color-scheme: light)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern-outline&label=views&base=999&color=%23CE514F" />
+    <img height="24" alt="views" src="https://gitviews.com/user/27Aaron.svg?style=modern&label=views&base=999&label-color=%231B1B1D&color=%23EE827C" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/badges/coding-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/badges/coding-light.svg" />
+    <img height="24" alt="coding" src="./assets/badges/coding-dark.svg" />
+  </picture>
 </p>
 
 <picture>
@@ -13,9 +21,6 @@
   <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=F7F2EE&text_color=2B2A2C&title_color=CE514F&icon_color=D9625D&ring_color=EE827C" />
   <img align="right" height="150px" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=1E1E1E&text_color=EBEBEB&title_color=EE827C&icon_color=F2B582&ring_color=EE827C" />
 </picture>
-
-<!-- Badges List: https://github.com/alexandresanlim/Badges4-README.md-Profile -->
-<!-- Badges Search: https://github.com/Aveek-Saha/GitHub-Profile-Badges -->
 
 <p>
   <picture>
