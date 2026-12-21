@@ -64,7 +64,7 @@ class UpdateWakaTimeTests(unittest.TestCase):
         self.assertEqual(
             badge,
             '<img alt="coding" '
-            'src="https://img.shields.io/badge/coding-1%2C234%20hrs-97ca00?style=flat" />',
+            'src="https://img.shields.io/badge/coding-1%2C234%20hrs-ee827c?style=flat" />',
         )
 
     def test_replace_badge_inline_preserves_heading(self):

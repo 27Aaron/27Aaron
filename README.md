@@ -1,13 +1,17 @@
 <p align="right">
-  <img align="left" width="180" height="25" src="https://glitch-art.vercel.app/api/simple?word=Hi%20I'm%20Aaron&font=Doto" />
-  <img alt="ViewCount" src="https://views.whatilearened.today/views/github/27Aaron/27Aaron.svg" />
-  <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C358%20hrs-97ca00?style=flat" /><!-- waka-coding-end -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%238CC5D6" />
+    <source media="(prefers-color-scheme: light)" srcset="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%235C7F8F" />
+    <img align="left" width="188" height="25" alt="Hi I'm Aaron" src="https://glitch-art.vercel.app/Hi%20I'm%20Aaron?f=Doto&c1=%23EE827C&c2=%238CC5D6" />
+  </picture>
+  <img alt="views" src="https://komarev.com/ghpvc/?username=27Aaron&label=views&color=ee827c&style=flat&base=234" />
+  <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C358%20hrs-ee827c?style=flat" /><!-- waka-coding-end -->
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=232136&text_color=E0DEF4&title_color=EA9A97&icon_color=F6C177&ring_color=EA9A97" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=FAF4ED&text_color=575279&title_color=D7827E&icon_color=EA9D34&ring_color=D7827E" />
-  <img align="right" height="150px" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=232136&text_color=E0DEF4&title_color=EA9A97&icon_color=F6C177&ring_color=EA9A97" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=221D21&text_color=F3EAE8&title_color=EE827C&icon_color=F4B886&ring_color=EE827C" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=FDF4F2&text_color=4A3737&title_color=D15B55&icon_color=EE827C&ring_color=EE827C" />
+  <img align="right" height="150px" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=221D21&text_color=F3EAE8&title_color=EE827C&icon_color=F4B886&ring_color=EE827C" />
 </picture>
 
 #### 💻 Operating Systems
@@ -15,13 +19,13 @@
 <!-- Badges List: https://github.com/alexandresanlim/Badges4-README.md-Profile -->
 <!-- Badges Search: https://github.com/Aveek-Saha/GitHub-Profile-Badges -->
 
-<a href="https://github.com/NixOS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NixOS-232136?style=flat&logo=nixos&logoColor=C4A7E7" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/NixOS-FFFBF5?style=flat&logo=nixos&logoColor=907AA9" /><img alt="NixOS" src="https://img.shields.io/badge/NixOS-232136?style=flat&logo=nixos&logoColor=C4A7E7" /></picture></a>
-<a href="https://www.apple.com/macos/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/macOS-232136?style=flat&logo=apple&logoColor=EA9A97" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/macOS-FFFBF5?style=flat&logo=apple&logoColor=D7827E" /><img alt="macOS" src="https://img.shields.io/badge/macOS-232136?style=flat&logo=apple&logoColor=EA9A97" /></picture></a>
+<a href="https://github.com/NixOS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NixOS-221D21?style=flat&logo=nixos&logoColor=C9A9E8" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/NixOS-FFF6F5?style=flat&logo=nixos&logoColor=8B6DA8" /><img alt="NixOS" src="https://img.shields.io/badge/NixOS-221D21?style=flat&logo=nixos&logoColor=C9A9E8" /></picture></a>
+<a href="https://www.apple.com/macos/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/macOS-221D21?style=flat&logo=apple&logoColor=EE827C" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/macOS-FFF6F5?style=flat&logo=apple&logoColor=D9655F" /><img alt="macOS" src="https://img.shields.io/badge/macOS-221D21?style=flat&logo=apple&logoColor=EE827C" /></picture></a>
 
 #### ⌨️ Programming Languages
 
-<a href="https://www.rust-lang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Rust-232136?style=flat&logo=rust&logoColor=E69875" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Rust-FFFBF5?style=flat&logo=rust&logoColor=D47A5E" /><img alt="Rust" src="https://img.shields.io/badge/Rust-232136?style=flat&logo=rust&logoColor=E69875" /></picture></a>
-<a href="https://www.python.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Python-232136?style=flat&logo=python&logoColor=F6C177" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Python-FFFBF5?style=flat&logo=python&logoColor=EA9D34" /><img alt="Python" src="https://img.shields.io/badge/Python-232136?style=flat&logo=python&logoColor=F6C177" /></picture></a>
-<a href="https://www.typescriptlang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/TypeScript-232136?style=flat&logo=typescript&logoColor=7FB8D8" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/TypeScript-FFFBF5?style=flat&logo=typescript&logoColor=5B96B3" /><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-232136?style=flat&logo=typescript&logoColor=7FB8D8" /></picture></a>
-<a href="https://go.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Go-232136?style=flat&logo=go&logoColor=9CCFD8" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Go-FFFBF5?style=flat&logo=go&logoColor=4C95A1" /><img alt="Go" src="https://img.shields.io/badge/Go-232136?style=flat&logo=go&logoColor=9CCFD8" /></picture></a>
+<a href="https://www.rust-lang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Rust-221D21?style=flat&logo=rust&logoColor=F09C78" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Rust-FFF6F5?style=flat&logo=rust&logoColor=C96B4B" /><img alt="Rust" src="https://img.shields.io/badge/Rust-221D21?style=flat&logo=rust&logoColor=F09C78" /></picture></a>
+<a href="https://www.python.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Python-221D21?style=flat&logo=python&logoColor=F5C77E" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Python-FFF6F5?style=flat&logo=python&logoColor=D48D2A" /><img alt="Python" src="https://img.shields.io/badge/Python-221D21?style=flat&logo=python&logoColor=F5C77E" /></picture></a>
+<a href="https://www.typescriptlang.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/TypeScript-221D21?style=flat&logo=typescript&logoColor=85BCE0" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/TypeScript-FFF6F5?style=flat&logo=typescript&logoColor=4B89B0" /><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-221D21?style=flat&logo=typescript&logoColor=85BCE0" /></picture></a>
+<a href="https://go.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Go-221D21?style=flat&logo=go&logoColor=8FD0CF" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Go-FFF6F5?style=flat&logo=go&logoColor=3E8E96" /><img alt="Go" src="https://img.shields.io/badge/Go-221D21?style=flat&logo=go&logoColor=8FD0CF" /></picture></a>
 <br clear="right" />
