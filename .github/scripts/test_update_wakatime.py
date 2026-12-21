@@ -56,14 +56,15 @@ class UpdateWakaTimeTests(unittest.TestCase):
         dark_root = ET.fromstring(dark_svg)
         light_root = ET.fromstring(light_svg)
 
-        self.assertEqual(dark_root.attrib["aria-label"], "coding: 2,358 hrs")
-        self.assertEqual(light_root.attrib["aria-label"], "coding: 2,358 hrs")
+        self.assertEqual(dark_root.attrib["aria-label"], "Coding: 2,358 hrs")
+        self.assertEqual(light_root.attrib["aria-label"], "Coding: 2,358 hrs")
         self.assertIn('fill="#1B1B1D"', dark_svg)
-        self.assertIn('fill="#EE827C"', dark_svg)
+        self.assertIn('fill="#F29A94"', dark_svg)
+        self.assertIn('fill="#333333" text-anchor="middle">2,358 hrs</text>', dark_svg)
         self.assertIn('fill="#ffffff" stroke="#d4d4d8"', light_svg)
         self.assertIn('fill="#CE514F"', light_svg)
         self.assertIn('fill="#333333"', light_svg)
-        self.assertIn(">2,358 hrs</text>", dark_svg)
+        self.assertIn('fill="#ffffff" text-anchor="middle">2,358 hrs</text>', light_svg)
 
     def test_render_coding_svg_scales_width_for_longer_values(self):
         short_root = ET.fromstring(render_coding_svg("9 hrs", theme="dark"))

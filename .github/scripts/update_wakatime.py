@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 WAKATIME_ALL_TIME_URL = "https://wakatime.com/api/v1/users/current/stats/all_time"
-BADGE_LABEL = "coding"
+BADGE_LABEL = "Coding"
 DEFAULT_DARK_BADGE_PATH = "assets/badges/coding-dark.svg"
 DEFAULT_LIGHT_BADGE_PATH = "assets/badges/coding-light.svg"
 USER_AGENT = (
@@ -27,7 +27,8 @@ THEMES = {
         "border": "#ffffff2e",
         "icon": "#ffffff",
         "label": "#ffffff",
-        "pill": "#EE827C",
+        "pill": "#F29A94",
+        "pill_text": "#333333",
     },
     "light": {
         "bg": "#ffffff",
@@ -35,6 +36,7 @@ THEMES = {
         "icon": "#52525b",
         "label": "#333333",
         "pill": "#CE514F",
+        "pill_text": "#ffffff",
     },
 }
 
@@ -79,7 +81,7 @@ def render_coding_svg(total_time: str, *, theme: str = "dark") -> str:
         raise ValueError(f"Unsupported theme: {theme}")
 
     palette = THEMES[theme]
-    pill_x = 73
+    pill_x = 75
     pill_w = max(40, round(_estimate_text_width(total_time) + 18))
     total_w = pill_x + pill_w + 5
     pill_cx = pill_x + pill_w / 2
@@ -102,7 +104,7 @@ def render_coding_svg(total_time: str, *, theme: str = "dark") -> str:
         f'  <g font-family="ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif" '
         f'font-size="12" font-weight="500">\n'
         f'    <text x="27" y="20.25" fill="{palette["label"]}">{BADGE_LABEL}</text>\n'
-        f'    <text x="{pill_cx:g}" y="20.25" fill="#ffffff" text-anchor="middle">{escaped_time}</text>\n'
+        f'    <text x="{pill_cx:g}" y="20.25" fill="{palette["pill_text"]}" text-anchor="middle">{escaped_time}</text>\n'
         f"  </g>\n"
         f"</svg>\n"
     )

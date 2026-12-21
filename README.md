@@ -5,14 +5,14 @@
     <img align="left" width="132" height="24" alt="Hi I'm Aaron" src="./assets/headers/greeting-dark.svg" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern&label=views&base=999&label-color=%231B1B1D&color=%23EE827C" />
-    <source media="(prefers-color-scheme: light)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern-outline&label=views&base=999&color=%23CE514F" />
-    <img height="24" alt="views" src="https://gitviews.com/user/27Aaron.svg?style=modern&label=views&base=999&label-color=%231B1B1D&color=%23EE827C" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern&label=Views&base=999&label-color=%231B1B1D&color=%23F29A94" />
+    <source media="(prefers-color-scheme: light)" srcset="https://gitviews.com/user/27Aaron.svg?style=modern-outline&label=Views&base=999&color=%23CE514F" />
+    <img height="24" alt="Views" src="https://gitviews.com/user/27Aaron.svg?style=modern&label=Views&base=999&label-color=%231B1B1D&color=%23F29A94" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/badges/coding-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/badges/coding-light.svg" />
-    <img height="24" alt="coding" src="./assets/badges/coding-dark.svg" />
+    <img height="24" alt="Coding" src="./assets/badges/coding-dark.svg" />
   </picture>
 </p>
 
