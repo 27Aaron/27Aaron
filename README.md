@@ -16,15 +16,10 @@
   </picture>
 </p>
 
-<p align="right">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/stack-light.svg" />
-    <img align="left" width="300" height="148" alt="Operating Systems and Programming Languages" src="./assets/cards/stack-dark.svg" />
-  </picture>
+<p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/overview-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/cards/overview-light.svg" />
-    <img width="510" height="148" alt="GitHub Stats and Top Languages" src="./assets/cards/overview-dark.svg" />
+    <img width="100%" alt="Tech Stack, GitHub Stats, and Top Languages" src="./assets/cards/overview-dark.svg" />
   </picture>
 </p>

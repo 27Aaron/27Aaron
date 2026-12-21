@@ -86,6 +86,9 @@ class UpdateGitHubStatsTests(unittest.TestCase):
         for theme in ("dark", "light"):
             svg = render_overview_svg(stats, theme=theme)
             ET.fromstring(svg)
+            self.assertIn('width="832"', svg)
+            self.assertIn("OPERATING SYSTEMS", svg)
+            self.assertIn("PROGRAMMING LANGUAGES", svg)
             self.assertIn("GITHUB STATS", svg)
             self.assertIn("TOP LANGUAGES", svg)
             self.assertIn("14.1k", svg)
