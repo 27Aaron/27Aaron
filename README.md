@@ -1,7 +1,7 @@
 <p align="right">
   <img align="left" width="180" height="25" src="https://glitch-art.vercel.app/api/simple?word=Hi%20I'm%20Aaron&font=Doto" />
   <img alt="ViewCount" src="https://views.whatilearened.today/views/github/27Aaron/27Aaron.svg" />
-  <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C347%20hrs-97ca00?style=flat" /><!-- waka-coding-end -->
+  <!-- waka-coding-start --><img alt="coding" src="https://img.shields.io/badge/coding-2%2C358%20hrs-97ca00?style=flat" /><!-- waka-coding-end -->
 </p>
 
 <picture>
