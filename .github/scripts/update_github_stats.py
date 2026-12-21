@@ -446,10 +446,11 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     c = CARD_THEMES[theme]
     total_w, h = 832, 148
     stack_w = 298
-    card_x = 322
-    card_w = total_w - card_x  # 510
-    divider_x = 216
-    left_end = 200
+    card_x = 316
+    card_w = total_w - card_x  # 516
+    divider_x = card_w // 2  # 258 (50:50 balanced split)
+    pad_x = 18
+    left_end = divider_x - pad_x  # 240
 
     # Left section (x=0..298): frameless Operating Systems & Programming Languages
     if theme == "dark":
@@ -492,7 +493,7 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     os_pills = _render_stack_pills(STACK_OS_BADGES, 40, theme)
     lang_pills = _render_stack_pills(STACK_LANG_BADGES, 112, theme)
 
-    # Right card (x=322..832, width=510): GitHub Stats + mini watch-dial rank ring | Top Languages
+    # Right card (x=316..832, width=516): 50:50 GitHub Stats + rank ring | Top Languages
     level, percentile = calculate_rank(
         commits=stats.commits,
         prs=stats.prs,
@@ -504,7 +505,7 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     circumference = 2.0 * math.pi * ring_r
     progress = max(0.12, min(0.96, (100.0 - percentile) / 100.0))
     dash_offset = circumference * (1.0 - progress)
-    ring_cx, ring_cy = 189.5, 22.5
+    ring_cx, ring_cy = left_end - ring_r - 1.1, 22.5
     ring_font_size = "9.5" if len(level) == 1 else "8"
     ring_text_y = "3.3" if len(level) == 1 else "2.8"
     ring_glow_op = "0.14" if theme == "dark" else "0.12"
@@ -543,20 +544,20 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     for idx, (label, value, icon_svg) in enumerate(rows):
         y = start_y + idx * row_gap
         row_parts.append(
-            f'    <g transform="translate(16, {y - 8.7:.1f})" fill="none" stroke="{c["icon"]}" '
+            f'    <g transform="translate({pad_x}, {y - 8.7:.1f})" fill="none" stroke="{c["icon"]}" '
             f'color="{c["icon"]}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">\n'
             f"      {icon_svg}\n"
             f"    </g>\n"
-            f'    <text x="33" y="{y}" fill="{c["label"]}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+            f'    <text x="{pad_x + 17}" y="{y}" fill="{c["label"]}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
             f'font-size="11" font-weight="500">{html.escape(label)}</text>\n'
             f'    <text x="{left_end}" y="{y}" fill="{c["value"]}" text-anchor="end" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \'Liberation Mono\', monospace" '
             f'font-size="11" font-weight="600">{html.escape(value)}</text>'
         )
 
-    right_x = 234
-    right_end = card_w - 16
-    bar_w = right_end - right_x
+    right_x = divider_x + pad_x  # 276
+    right_end = card_w - pad_x  # 498
+    bar_w = right_end - right_x  # 222
     bar_y = 43
     bar_h = 7
     gap = 1.8
@@ -589,8 +590,8 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
     legend_parts: list[str] = []
     cols = 2
     rows_per_col = 4
-    col_gutter = 24.0
-    col_widths = (124.0, bar_w - 124.0 - col_gutter)
+    col_gutter = 16.0
+    col_widths = (112.0, bar_w - 112.0 - col_gutter)
     legend_start_y = 71
     for idx, item in enumerate(langs[: cols * rows_per_col]):
         col = idx // rows_per_col
@@ -710,11 +711,11 @@ def render_overview_svg(stats: ProfileStats, *, theme: str = "dark") -> str:
         f'    <rect x="0.5" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="12" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1" />\n'
         f'    <line x1="14" y1="1.25" x2="{card_w - 14}" y2="1.25" stroke="#FFFFFF" stroke-opacity="{top_hilite_op}" stroke-width="0.75" />\n'
         f'    <line x1="{divider_x}" y1="16" x2="{divider_x}" y2="{h - 16}" stroke="url(#v-div)" stroke-width="1" />\n'
-        f'    <g transform="translate(16, 16.5)" fill="none" stroke="{c["title"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">\n'
+        f'    <g transform="translate({pad_x}, 16.5)" fill="none" stroke="{c["title"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">\n'
         f'      <path d="M1.5 9L4.2 6.2L6.6 8L10 3.2" />\n'
         f'      <path d="M7.6 3.2H10V5.6" />\n'
         f"    </g>\n"
-        f'    <text x="33" y="26" fill="{c["title"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \'Liberation Mono\', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">GITHUB STATS</text>\n'
+        f'    <text x="{pad_x + 17}" y="26" fill="{c["title"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \'Liberation Mono\', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">GITHUB STATS</text>\n'
         f'    <g transform="translate({ring_cx:g}, {ring_cy:g})">\n'
         f'      <circle cx="0" cy="0" r="14" fill="url(#ring-glow)" />\n'
         f'      <circle cx="0" cy="0" r="{ring_r:g}" stroke="{c["ring_track"]}" stroke-width="2.2" />\n'
