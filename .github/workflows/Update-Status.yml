@@ -30,14 +30,21 @@ jobs:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
         run: python .github/scripts/update_wakatime.py
 
+      - name: Update GitHub Stats & Top Languages cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python .github/scripts/update_github_stats.py
+
       - name: Commit and push if changed
         run: |
-          if ! git diff --quiet assets/badges/coding-dark.svg assets/badges/coding-light.svg; then
+          if [ -n "$(git status --porcelain assets/badges/coding-dark.svg assets/badges/coding-light.svg assets/cards)" ]; then
             git config user.name "27Aaron"
             git config user.email "85681241+27Aaron@users.noreply.github.com"
-            git add assets/badges/coding-dark.svg assets/badges/coding-light.svg
-            git commit -m "chore: update coding time"
+            git add assets/badges/coding-dark.svg assets/badges/coding-light.svg assets/cards
+            git commit -m "chore: update profile stats"
             git push
           else
-            echo "No changes to coding badges; skipping commit."
+            echo "No changes to profile stats; skipping commit."
           fi

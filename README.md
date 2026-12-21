@@ -17,9 +17,9 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=1E1E1E&text_color=EBEBEB&title_color=EE827C&icon_color=F2B582&ring_color=EE827C" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=F7F2EE&text_color=2B2A2C&title_color=CE514F&icon_color=D9625D&ring_color=EE827C" />
-  <img align="right" height="150px" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=27Aaron&count_private=true&show_icons=true&border_radius=20&include_all_commits=true&line_height=21&hide_border=true&bg_color=1E1E1E&text_color=EBEBEB&title_color=EE827C&icon_color=F2B582&ring_color=EE827C" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/overview-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/cards/overview-light.svg" />
+  <img align="right" width="520" height="148" alt="GitHub Stats and Top Languages" src="./assets/cards/overview-dark.svg" />
 </picture>
 
 <p>
