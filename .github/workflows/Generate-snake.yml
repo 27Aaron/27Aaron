@@ -5,29 +5,47 @@ on:
     - cron: "30 15 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-snake
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2.3.4
+      - name: Check out repository
+        uses: actions/checkout@v7
 
       - name: Generate Snake
-        uses: Platane/snk@v3
-        id: snake-gif
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            ./assets/snake/github-contribution-grid-snake.svg
-            ./assets/snake/github-contribution-grid-snake-dark.svg?palette=github-dark
+            ./assets/snake/github-contribution-grid-snake-dark.svg {"color_snake":"#E4E4E7","color_dots":["#242428","#503335","#894F4F","#C16B68","#EE827C"],"color_dot_border":"transparent"}
+            ./assets/snake/github-contribution-grid-snake.svg {"color_snake":"#3C3633","color_dots":["#EBE4DC","#F0CBCA","#E49F9E","#D87472","#CE514F"],"color_dot_border":"transparent"}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push to GitHub
-        uses: EndBug/add-and-commit@v7.2.1
+      - name: Set up Python
+        uses: actions/setup-python@v7
         with:
-          branch: main
-          author_name: 27Aaron
-          author_email: 85681241+27Aaron@users.noreply.github.com
-          message: 'refactor: generate contribution snake' 
+          python-version: "3.13"
+
+      - name: Polish snake SVGs
+        run: python .github/scripts/polish_snake.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/snake)" ]; then
+            git config user.name "27Aaron"
+            git config user.email "85681241+27Aaron@users.noreply.github.com"
+            git add assets/snake
+            git commit -m "chore: update contribution snake"
+            git push
+          else
+            echo "No changes to contribution snake; skipping commit."
+          fi

@@ -23,3 +23,11 @@
     <img width="100%" alt="Tech Stack, GitHub Stats, and Top Languages" src="./assets/cards/overview-dark.svg" />
   </picture>
 </p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/snake/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/snake/github-contribution-grid-snake.svg" />
+    <img width="100%" alt="GitHub Contribution Snake" src="./assets/snake/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</p>
