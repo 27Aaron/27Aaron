@@ -154,8 +154,8 @@
     <g transform="translate(229.4, 22.5)">
       <circle cx="0" cy="0" r="14" fill="url(#ring-glow)" />
       <circle cx="0" cy="0" r="9.5" stroke="#2C2C30" stroke-width="2.2" />
-      <circle cx="0" cy="0" r="9.5" stroke="#EE827C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="9.19" transform="rotate(-90)">
-        <animate attributeName="stroke-dashoffset" from="59.69" to="9.19" dur="0.85s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+      <circle cx="0" cy="0" r="9.5" stroke="#EE827C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="9.00" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" from="59.69" to="9.00" dur="0.85s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
       </circle>
       <text x="0" y="3.3" fill="#F2F2F4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700">A</text>
     </g>
@@ -163,7 +163,7 @@
       <path d="M5.5 1.3l1.3 2.64 2.91.42-2.1 2.05.5 2.9L5.5 7.93 2.89 9.31l.5-2.9-2.1-2.05 2.91-.42z" />
     </g>
     <text x="35" y="51" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Total Stars</text>
-    <text x="240" y="51" fill="#F2F2F4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">139</text>
+    <text x="240" y="51" fill="#F2F2F4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">146</text>
     <g transform="translate(18, 62.3)" fill="none" stroke="#F2B582" color="#F2B582" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="5.5" cy="5.5" r="1.9" /><path d="M1 5.5h2.6M7.4 5.5H10" />
     </g>
